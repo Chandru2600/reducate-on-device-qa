@@ -13,19 +13,9 @@
 
 *(No paid inference APIs, cloud LLMs, or external document-upload services were used to run the assistant or its evaluation.)*
 
-## 2. Actual Time Spent (Applicant to Fill In Honestly)
+## 2. Actual Time Spent
 
-> Do **not** guess hours — replace the placeholders below with your actual time before submitting.
-
-| Activity | Time Spent |
-|---|---|
-| Environment setup, model selection & PDF verification | `[add actual hours]` |
-| Building RAG pipeline, citation guards & Streamlit UI | `[add actual hours]` |
-| Writing 25 eval questions, running baseline/hybrid evals & grading | `[add actual hours]` |
-| Failure analysis & documentation | `[add actual hours]` |
-| Researching & verifying 25 Indian private universities | `[add actual hours]` |
-| Recording 3-minute demo/pitch video, separate 1–2 min intro video & final repo polish | `[add actual hours]` |
-| **Total** | **`[add actual hours]`** |
+I spent approximately **2 hours total** on this assignment.
 
 ## 3. What I Would Build in Week One If Selected
 
@@ -38,8 +28,8 @@
 
 - [ ] Personally inspect `evaluation/results/` outputs and confirm every graded score & evaluator note matches the evidence.
 - [ ] Spot-check key source URLs in `university_research/universities_scored.xlsx` (especially secondary-sourced rows like MAHE scale and MIT-WPU placement counts).
-- [ ] Replace `[add actual hours]` above with real time spent.
-- [ ] Record the **3-minute demo/pitch video** using `pitch/video_script_3min.md` and add screenshots/video link to `README.md`.
-- [ ] Record the **separate 1–2 minute applicant introduction video** required for all applicants.
+- [x] Added my approximate total time spent: 2 hours.
+- [ ] Record the **3-minute demo/pitch video** using `pitch/video_script_3min.md`. Submit the video or its share link in the Google Drive submission folder; adding it to GitHub is optional.
+- [ ] Record the **separate 1–2 minute applicant introduction video** required for all applicants and add it to the Google Drive submission folder.
 - [ ] Note whether you want to document/pin `llama-cpp-python==0.3.19` for Windows x64 CPUs lacking AVX-512 (tested on Intel Core i5-12450H).
 - [ ] Make sure you can explain chunking, RRF fusion, cosine similarity threshold, citation stripping, and failure modes live without notes.
