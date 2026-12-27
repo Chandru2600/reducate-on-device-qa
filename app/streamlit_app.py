@@ -1,6 +1,7 @@
-"""Local On-Device Document Question-Answering Assistant (Streamlit UI).
+"""Curriculum Lens — Local On-Device Document Q&A Assistant (Streamlit UI).
 
 Runs 100% locally with zero external API calls, cloud inference, or telemetry.
+Reuses all existing ingestion, retrieval, citation-checking, and LLM modules in `src/`.
 """
 
 from __future__ import annotations
@@ -16,6 +17,18 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
+from app.ui_helpers import (
+    CUSTOM_CSS,
+    EXAMPLE_QUESTIONS,
+    friendly_llm_error,
+    friendly_retriever_error,
+    render_answer_card,
+    render_callout,
+    render_document_card,
+    render_header,
+    render_passage_html,
+    render_retrieval_details,
+)
 from src.config import (
     DEFAULT_CHUNK_OVERLAP,
     DEFAULT_CHUNK_SIZE,
@@ -38,21 +51,24 @@ from src.retriever import LocalRetriever
 
 
 st.set_page_config(
-    page_title="On-Device AI Document Assistant",
-    page_icon="📄",
+    page_title="Curriculum Lens",
     layout="wide",
+    initial_sidebar_state="collapsed",
 )
 
 
 def load_metadata() -> dict:
     if METADATA_PATH.exists():
-        with METADATA_PATH.open("r", encoding="utf-8") as f:
-            return json.load(f)
+        try:
+            with METADATA_PATH.open("r", encoding="utf-8") as f:
+                return json.load(f)
+        except (OSError, json.JSONDecodeError):
+            return {}
     return {}
 
 
 @st.cache_resource(show_spinner=False)
-def get_retriever(chunk_size: int, chunk_overlap: int) -> tuple[LocalRetriever | None, str]:
+def get_retriever(chunk_size: int, chunk_overlap: int) -> tuple[LocalRetriever | None, tuple[str, str] | None]:
     tag = f"cs{chunk_size}_ov{chunk_overlap}"
     chunk_file = INDEX_DIR / f"chunks_{tag}.json"
     try:
@@ -60,7 +76,14 @@ def get_retriever(chunk_size: int, chunk_overlap: int) -> tuple[LocalRetriever |
             chunks = load_chunks(chunk_file)
         else:
             if not PDF_PATH.exists():
-                return None, f"PDF not found at `{PDF_PATH}`. Place the document in `data/` first."
+                return (
+                    None,
+                    (
+                        "Curriculum PDF is missing",
+                        "Place B.Tech-AI-Curriculum-AY-2024-28.pdf inside the data/ folder "
+                        "(see README.md for the official URL), then refresh this page.",
+                    ),
+                )
             _, chunks = ingest_pdf(
                 pdf_path=PDF_PATH,
                 chunk_size=chunk_size,
@@ -75,167 +98,334 @@ def get_retriever(chunk_size: int, chunk_overlap: int) -> tuple[LocalRetriever |
             tag=tag,
             offline=True,
         )
-        return retriever, ""
+        return retriever, None
     except Exception as exc:
-        return None, f"Failed to load document/index locally: {exc}"
+        return None, friendly_retriever_error(exc)
 
 
 @st.cache_resource(show_spinner=False)
-def get_llm() -> tuple[LocalLLM | None, str]:
+def get_llm() -> tuple[LocalLLM | None, tuple[str, str] | None]:
     if not LLM_MODEL_PATH.exists():
         return (
             None,
-            f"Local model file missing at `{LLM_MODEL_PATH}`. "
-            "Follow README.md to download `qwen2.5-1.5b-instruct-q4_k_m.gguf` locally.",
+            (
+                "Local language model file is missing",
+                "Download qwen2.5-1.5b-instruct-q4_k_m.gguf into the models/ folder using "
+                "the command in README.md, then refresh this page.",
+            ),
         )
     try:
-        return LocalLLM(model_path=LLM_MODEL_PATH), ""
+        return LocalLLM(model_path=LLM_MODEL_PATH), None
     except Exception as exc:
-        return None, f"Failed to load local language model: {exc}"
+        return None, friendly_llm_error(exc)
+
+
+def _select_example(question_text: str) -> None:
+    st.session_state["question_input"] = question_text
+    st.session_state["validation_error"] = ""
+
+
+def _clear_workspace() -> None:
+    st.session_state["question_input"] = ""
+    st.session_state["last_response"] = None
+    st.session_state["last_settings"] = None
+    st.session_state["validation_error"] = ""
+    st.session_state["runtime_error"] = None
 
 
 def main() -> None:
+    st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
+
+    # Initialize session state keys once
+    st.session_state.setdefault("question_input", "")
+    st.session_state.setdefault("last_response", None)
+    st.session_state.setdefault("last_settings", None)
+    st.session_state.setdefault("validation_error", "")
+    st.session_state.setdefault("runtime_error", None)
+    st.session_state.setdefault("retrieval_mode", DEFAULT_RETRIEVAL_MODE)
+    st.session_state.setdefault("chunk_size", DEFAULT_CHUNK_SIZE)
+    st.session_state.setdefault("top_k", DEFAULT_TOP_K)
+    st.session_state.setdefault("min_sim", MIN_SIMILARITY_SCORE)
+
     meta = load_metadata()
 
-    st.title("On-Device Document Q&A Assistant")
-    st.caption(
-        "Runs 100% locally on this machine using an open-source <4B parameter model "
-        "(`Qwen2.5-1.5B-Instruct`, Q4_K_M GGUF), local embeddings, and FAISS/BM25 search. "
-        "No paid APIs, cloud inference, or telemetry."
-    )
-
-    with st.sidebar:
-        st.header("Document & Model")
-        if meta:
-            st.markdown(f"**Document:** {meta.get('original_filename', PDF_PATH.name)}")
-            st.markdown(f"**Publisher:** {meta.get('publisher_owner', 'Unknown')}")
-            st.markdown(f"**Pages:** {meta.get('page_count', 'Unknown')}")
-            st.markdown(f"**Accessed:** {meta.get('download_access_date', 'Unknown')}")
-        else:
-            st.warning("`data/document_metadata.json` not found.")
-
-        st.divider()
-        st.markdown(f"**Model:** {LLM_MODEL_NAME}")
-        st.markdown(f"**Parameters:** {LLM_PARAMS}")
-        st.markdown(f"**License:** {LLM_LICENSE}")
-        st.markdown(f"**Embeddings:** `{EMBEDDING_MODEL_NAME}`")
-        st.markdown("**Network mode:** Local-only (offline)")
-
-        st.divider()
-        st.header("Retrieval Settings")
-        retrieval_mode = st.selectbox(
-            "Retrieval method",
-            options=["hybrid", "dense"],
-            index=0 if DEFAULT_RETRIEVAL_MODE == "hybrid" else 1,
-            help="Dense = FAISS cosine similarity. Hybrid = FAISS + BM25 via Reciprocal Rank Fusion.",
-        )
-        chunk_size = st.selectbox(
-            "Chunk size (chars)",
-            options=[700, 1200],
-            index=0 if DEFAULT_CHUNK_SIZE == 700 else 1,
-            help="Compare baseline (700 chars) against larger context chunks (1200 chars).",
-        )
-        top_k = st.slider("Retrieved passages (top-k)", min_value=2, max_value=8, value=DEFAULT_TOP_K)
-        min_sim = st.slider(
-            "Minimum cosine similarity (abstention guard)",
-            min_value=0.10,
-            max_value=0.50,
-            value=MIN_SIMILARITY_SCORE,
-            step=0.05,
-            help="If the best retrieved passage scores below this threshold, the assistant abstains.",
-        )
-
+    # Load local retriever & LLM using the current chunk setting
+    chunk_size = int(st.session_state["chunk_size"])
     chunk_overlap = DEFAULT_CHUNK_OVERLAP if chunk_size == 700 else 200
     retriever, retriever_err = get_retriever(chunk_size, chunk_overlap)
     llm, llm_err = get_llm()
 
-    if retriever_err:
-        st.error(retriever_err)
-    if llm_err:
-        st.warning(llm_err)
+    model_ready = llm is not None
+    index_ready = retriever is not None
+    chunk_count = len(retriever.chunks) if retriever is not None else 0
 
-    st.info(
-        "Citations point to **retrieved PDF page numbers** inside the loaded document — "
-        "not external truth. Always verify answers against the expandable source passages below."
+    # 1. Masthead
+    st.markdown(
+        render_header(model_ready=model_ready, index_ready=index_ready, chunk_count=chunk_count),
+        unsafe_allow_html=True,
     )
 
-    sample_questions = [
-        "What are the prerequisites for Machine Learning (ABAI2005L)?",
-        "What is the assessment scheme for Deep Learning (ABAI2008L)?",
-        "What is the annual tuition fee for the B.Tech AI program?",
-    ]
-    with st.expander("Try a sample question"):
-        cols = st.columns(len(sample_questions))
-        for i, sq in enumerate(sample_questions):
-            if cols[i].button(sq, key=f"sample_{i}", use_container_width=True):
-                st.session_state["question_input"] = sq
+    # 2. Main two-column workspace (main reading/query column + side context/controls column)
+    main_col, side_col = st.columns([1.85, 0.95], gap="large")
 
-    question = st.text_input(
-        "Ask a question about the B.Tech AI Curriculum (AY 2024–28):",
-        key="question_input",
-        placeholder="e.g., How many credits are required for graduation according to the Course Overview?",
-    )
-
-    ask_clicked = st.button("Ask Document", type="primary")
-
-    if ask_clicked:
-        if not question or not question.strip():
-            st.warning("Please enter a non-empty question.")
-            return
-        if retriever is None:
-            st.error("Document retriever is unavailable. Fix the loading error above and retry.")
-            return
-
-        pipeline = LocalRAGPipeline(
-            retriever=retriever,
-            llm=llm,
-            min_similarity_score=min_sim,
+    # Side column rendered first for clean variable capture; Streamlit still stacks main on top on narrow screens
+    with side_col:
+        st.markdown(
+            render_document_card(
+                meta=meta,
+                fallback_filename=PDF_PATH.name,
+                embedding_model_name=EMBEDDING_MODEL_NAME,
+                model_name=LLM_MODEL_NAME,
+                model_params=LLM_PARAMS,
+                model_license=LLM_LICENSE,
+                model_ready=model_ready,
+                index_ready=index_ready,
+                chunk_count=chunk_count,
+            ),
+            unsafe_allow_html=True,
         )
 
-        with st.status("Searching this document...", expanded=True) as status:
-            st.write(f"Running local `{retrieval_mode}` search over {len(retriever.chunks)} indexed chunks...")
-            resp = pipeline.answer(
-                question=question,
-                top_k=top_k,
-                retrieval_mode=retrieval_mode,
+        st.markdown('<p class="cl-controls-header">Retrieval settings</p>', unsafe_allow_html=True)
+
+        retrieval_mode = st.radio(
+            "Search method",
+            options=["dense", "hybrid"],
+            key="retrieval_mode",
+            format_func=lambda m: (
+                "Dense (meaning)" if m == "dense" else "Hybrid (meaning + keywords)"
+            ),
+            captions=[
+                "Vector similarity for general topic questions.",
+                "Combines meaning and exact terms — helpful for course codes like ABAI2005L.",
+            ],
+        )
+
+        st.selectbox(
+            "Passage length",
+            options=[700, 1200],
+            key="chunk_size",
+            format_func=lambda n: f"{n:,} characters ({'standard' if n == 700 else 'wider context'})",
+            help="Controls how much text each indexed excerpt contains. Standard (700) keeps passages focused; 1,200 keeps larger tables together.",
+        )
+
+        top_k = st.slider(
+            "Passages to inspect",
+            min_value=2,
+            max_value=8,
+            key="top_k",
+            help="How many top-matching excerpts are retrieved from the PDF for each question.",
+        )
+
+        min_sim = st.slider(
+            "Minimum match score",
+            min_value=0.10,
+            max_value=0.50,
+            step=0.05,
+            key="min_sim",
+            help="If the best passage falls below this cosine similarity cutoff, the assistant declines to answer instead of guessing.",
+        )
+
+        st.markdown(
+            '<p class="cl-controls-note">'
+            "Citations refer to PDF page numbers inside this document — always check the exact passages beneath each answer."
+            "</p>",
+            unsafe_allow_html=True,
+        )
+
+    # Re-resolve chunk_size in case user switched it in side_col during this run
+    active_chunk_size = int(st.session_state["chunk_size"])
+    if active_chunk_size != chunk_size:
+        chunk_overlap = DEFAULT_CHUNK_OVERLAP if active_chunk_size == 700 else 200
+        retriever, retriever_err = get_retriever(active_chunk_size, chunk_overlap)
+
+    with main_col:
+        # Visible, calm setup error banners if model or index failed to load
+        if retriever_err:
+            st.markdown(render_callout(retriever_err[0], retriever_err[1], kind="error"), unsafe_allow_html=True)
+        if llm_err:
+            st.markdown(render_callout(llm_err[0], llm_err[1], kind="warn"), unsafe_allow_html=True)
+
+        # Question composer (Enter key submits cleanly via st.form)
+        with st.form(key="qa_form", clear_on_submit=False):
+            question = st.text_input(
+                "Ask a question about this curriculum",
+                key="question_input",
+                placeholder="e.g., What are the prerequisites for Machine Learning (ABAI2005L)?",
             )
-            if resp.abstained:
-                status.update(label="Search complete — insufficient evidence found", state="complete")
-            else:
-                status.update(label="Search complete — answer generated locally", state="complete")
-
-        st.subheader("Answer")
-        if resp.abstained:
-            st.warning(resp.answer)
-        else:
-            st.markdown(resp.answer)
-
-        if resp.warning:
-            st.caption(f"Note: {resp.warning}")
-
-        m1, m2, m3, m4 = st.columns(4)
-        m1.metric("Cited Page(s)", ", ".join(map(str, resp.cited_pages)) if resp.cited_pages else "None")
-        m2.metric("Retrieved Page(s)", ", ".join(map(str, resp.retrieved_pages)) if resp.retrieved_pages else "None")
-        m3.metric("Top Cosine Similarity", f"{resp.top_dense_score:.3f}")
-        m4.metric("Response Time", f"{resp.total_time_s:.2f} s")
-
-        st.subheader("Supporting Source Passages")
-        if not resp.passages:
-            st.write("No passages retrieved.")
-        else:
-            for rc in resp.passages:
-                score_label = (
-                    f"RRF={rc.score:.4f} | Cosine={rc.dense_score:.3f} | BM25={rc.bm25_score:.2f}"
-                    if retrieval_mode == "hybrid"
-                    else f"Cosine={rc.dense_score:.3f}"
+            btn_col, clear_col, _ = st.columns([0.34, 0.22, 0.44])
+            with btn_col:
+                submitted = st.form_submit_button(
+                    "Search document",
+                    type="primary",
+                    use_container_width=True,
                 )
-                header = f"Rank {rc.rank} — PDF Page {rc.chunk.page_number} ({score_label})"
-                with st.expander(header, expanded=(rc.rank == 1)):
-                    st.text(rc.chunk.text)
-                    st.caption(
-                        f"Source: `{rc.chunk.source_file}` | Chunk ID: `{rc.chunk.chunk_id}` | "
-                        f"Chars {rc.chunk.char_start}–{rc.chunk.char_end}"
-                    )
+            with clear_col:
+                st.form_submit_button(
+                    "Clear",
+                    type="secondary",
+                    use_container_width=True,
+                    on_click=_clear_workspace,
+                )
+
+        # Verified example question suggestions
+        st.markdown('<p class="cl-section-label">Try an example</p>', unsafe_allow_html=True)
+        ex_cols = st.columns(2)
+        for i, (label, q_text) in enumerate(EXAMPLE_QUESTIONS):
+            with ex_cols[i % 2]:
+                st.button(
+                    f"{label}  —  {q_text}" if len(q_text) < 42 else label,
+                    key=f"example_q_{i}",
+                    help=q_text,
+                    use_container_width=True,
+                    on_click=_select_example,
+                    args=(q_text,),
+                )
+
+        # Handle submission using existing backend pipeline
+        if submitted:
+            st.session_state["runtime_error"] = None
+            if not question or not question.strip():
+                st.session_state["validation_error"] = "Enter a question about the curriculum before searching."
+            elif retriever is None:
+                st.session_state["validation_error"] = ""
+                st.session_state["runtime_error"] = (
+                    "Document index is not available",
+                    "Resolve the setup message above so the curriculum PDF and index can load, then try again.",
+                )
+            else:
+                st.session_state["validation_error"] = ""
+                pipeline = LocalRAGPipeline(
+                    retriever=retriever,
+                    llm=llm,
+                    min_similarity_score=float(min_sim),
+                )
+                with st.status("Searching curriculum and drafting answer...", expanded=False) as status:
+                    try:
+                        resp = pipeline.answer(
+                            question=question,
+                            top_k=int(top_k),
+                            retrieval_mode=retrieval_mode,
+                        )
+                    except Exception:
+                        status.update(label="Search failed", state="error")
+                        st.session_state["runtime_error"] = (
+                            "Something went wrong while running the local query",
+                            "Try shortening the question, closing other heavy applications to free RAM, "
+                            "or restarting the Streamlit app.",
+                        )
+                    else:
+                        st.session_state["last_response"] = resp
+                        st.session_state["last_settings"] = {
+                            "retrieval_mode": retrieval_mode,
+                            "chunk_size": active_chunk_size,
+                            "top_k": int(top_k),
+                            "min_sim": float(min_sim),
+                        }
+                        if resp.abstained:
+                            status.update(label="Complete — not found in this document", state="complete")
+                        else:
+                            status.update(label="Complete — answer and sources ready", state="complete")
+
+        # Inline empty-question or runtime error messages
+        if st.session_state["validation_error"]:
+            st.markdown(
+                render_callout(
+                    "Question required",
+                    st.session_state["validation_error"],
+                    kind="warn",
+                ),
+                unsafe_allow_html=True,
+            )
+
+        if st.session_state["runtime_error"]:
+            err_title, err_body = st.session_state["runtime_error"]
+            st.markdown(render_callout(err_title, err_body, kind="error"), unsafe_allow_html=True)
+
+        # Render Answer + Evidence + tucked Retrieval details
+        resp = st.session_state["last_response"]
+        if resp is None:
+            st.markdown(
+                '<div class="cl-empty-state">'
+                '  <p class="cl-empty-title">Start with a specific syllabus question</p>'
+                '  <p class="cl-empty-body">'
+                '    Ask about prerequisites, credit requirements, course codes, textbooks, or grading schemes. '
+                '    Every answer is paired with the exact PDF passages retrieved locally so you can verify claims directly.'
+                '  </p>'
+                '</div>',
+                unsafe_allow_html=True,
+            )
+        else:
+            st.markdown(render_answer_card(resp), unsafe_allow_html=True)
+
+            used = st.session_state["last_settings"] or {
+                "retrieval_mode": retrieval_mode,
+                "chunk_size": active_chunk_size,
+                "top_k": int(top_k),
+                "min_sim": float(min_sim),
+            }
+
+            # Evidence panel (kept clearly separate from the model's answer)
+            best_page = resp.passages[0].chunk.page_number if resp.passages else None
+            count_label = (
+                f"{len(resp.passages)} passage{'s' if len(resp.passages) != 1 else ''} retrieved"
+                + (f" · Best match on p. {best_page}" if best_page is not None else "")
+            )
+            st.markdown(
+                '<div class="cl-evidence-header">'
+                '  <h2 class="cl-section-heading">Supporting passages</h2>'
+                f'  <p class="cl-section-meta">{count_label}</p>'
+                '</div>',
+                unsafe_allow_html=True,
+            )
+
+            if not resp.passages:
+                st.markdown(
+                    '<p class="cl-empty-body">No matching passages were retrieved from the document.</p>',
+                    unsafe_allow_html=True,
+                )
+            else:
+                seen_anchors: set[int] = set()
+                cited_set = set(resp.cited_pages)
+                for rc in resp.passages:
+                    p_num = rc.chunk.page_number
+                    if p_num not in seen_anchors:
+                        st.markdown(
+                            f'<span id="evidence-page-{p_num}" class="cl-evidence-anchor"></span>',
+                            unsafe_allow_html=True,
+                        )
+                        seen_anchors.add(p_num)
+
+                    is_best = rc.rank == 1
+                    role_label = "Best match" if is_best else f"Rank {rc.rank}"
+                    cited_suffix = " · Cited" if p_num in cited_set else ""
+                    header = f"PDF p. {p_num}  ·  {role_label}{cited_suffix}"
+                    expanded = is_best or (p_num in cited_set and not resp.abstained)
+
+                    with st.expander(header, expanded=expanded):
+                        st.markdown(
+                            render_passage_html(rc.chunk.text, is_best=is_best),
+                            unsafe_allow_html=True,
+                        )
+                        st.markdown(
+                            f'<p class="cl-passage-meta">'
+                            f'{rc.chunk.source_file} · Chunk {rc.chunk.chunk_id} · '
+                            f'chars {rc.chunk.char_start}–{rc.chunk.char_end}'
+                            f'</p>',
+                            unsafe_allow_html=True,
+                        )
+
+            # Technical retrieval metrics tucked into a compact disclosure
+            with st.expander("Retrieval details", expanded=False):
+                st.markdown(
+                    render_retrieval_details(
+                        resp=resp,
+                        retrieval_mode=str(used["retrieval_mode"]),
+                        chunk_size=int(used["chunk_size"]),
+                        top_k=int(used["top_k"]),
+                        min_sim=float(used["min_sim"]),
+                    ),
+                    unsafe_allow_html=True,
+                )
 
 
 if __name__ == "__main__":

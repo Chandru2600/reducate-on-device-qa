@@ -1,11 +1,21 @@
 {
   "system_info": {
-    "timestamp_utc": "2026-12-27T09:32:32.428216+00:00",
-    "os": "Linux 6.18.65 (Linux-6.18.65-x86_64-with-glibc2.39)",
-    "processor": "x86_64",
-    "cpu_count_logical": 4,
-    "ram_total_gb": 15.64,
-    "python_version": "3.12.16",
+    "timestamp_utc": "2026-12-27T14:10:42.609462+00:00",
+    "os": "Windows 11 (Windows-11-10.0.26300-SP0)",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count_physical": 8,
+    "cpu_count_logical": 12,
+    "ram_total_gb": 15.68,
+    "python_version": "3.12.10",
+    "package_versions": {
+      "llama-cpp-python": "0.3.19",
+      "sentence-transformers": "6.3.0",
+      "torch": "2.16.0+cpu",
+      "faiss-cpu": "1.16.1",
+      "pymupdf": "2.3",
+      "rank-bm25": "0.2.2",
+      "streamlit": "1.69.0"
+    },
     "llm_model": "Qwen2.5-1.5B-Instruct (Q4_K_M GGUF)",
     "llm_params": "1.54B (1.31B non-embedding)",
     "llm_license": "Apache 2.0",
@@ -19,9 +29,9 @@
       "n_gpu_layers": 0,
       "warmed_up": true
     },
-    "memory_method": "Process RSS measured via psutil.Process(os.getpid()).memory_info().rss (MB) before model load, after warmup, after each query, and peak RSS across run.",
-    "memory_mb_start": 170.9,
-    "memory_mb_after_llm_load": 2018.0
+    "memory_method": "Process RSS measured via psutil.Process(os.getpid()).memory_info().rss (MB) before model load, after model load, after retriever load, after warmup, after each query, and peak RSS across run.",
+    "memory_mb_start": 116.4,
+    "memory_mb_after_llm_load": 1484.1
   },
   "baseline_dense": {
     "config_name": "baseline_dense",
@@ -40,11 +50,11 @@
     "abstention_correct_5": 5,
     "abstention_accuracy_pct": 100.0,
     "fabricated_page_citations": 0,
-    "avg_retrieval_time_s": 0.0339,
-    "avg_generation_time_s": 15.41,
-    "avg_total_time_s": 15.444,
-    "avg_rss_mb": 2789.6,
-    "peak_rss_mb": 2789.9,
+    "avg_retrieval_time_s": 0.0188,
+    "avg_generation_time_s": 8.034,
+    "avg_total_time_s": 8.053,
+    "avg_rss_mb": 2266.2,
+    "peak_rss_mb": 2389.5,
     "expected_page_recall_20": 15
   },
   "improved_hybrid": {
@@ -53,10 +63,10 @@
     "chunk_size": 700,
     "chunk_overlap": 120,
     "top_k": 4,
-    "answer_correct_easy": 6,
+    "answer_correct_easy": 5,
     "answer_correct_hard": 0,
-    "answer_correct_total_20": 6,
-    "answer_accuracy_pct": 30.0,
+    "answer_correct_total_20": 5,
+    "answer_accuracy_pct": 25.0,
     "citation_correct_total_20": 5,
     "citation_accuracy_pct": 25.0,
     "hallucination_count_25": 7,
@@ -64,11 +74,11 @@
     "abstention_correct_5": 4,
     "abstention_accuracy_pct": 80.0,
     "fabricated_page_citations": 0,
-    "avg_retrieval_time_s": 0.6215,
-    "avg_generation_time_s": 17.296,
-    "avg_total_time_s": 17.918,
-    "avg_rss_mb": 2630.4,
-    "peak_rss_mb": 2654.0,
+    "avg_retrieval_time_s": 0.3854,
+    "avg_generation_time_s": 8.328,
+    "avg_total_time_s": 8.713,
+    "avg_rss_mb": 2063.2,
+    "peak_rss_mb": 2205.0,
     "expected_page_recall_20": 17
   }
 }

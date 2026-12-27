@@ -1,10 +1,20 @@
 {
-  "timestamp_utc": "2026-12-27T09:32:32.428216+00:00",
-  "os": "Linux 6.18.65 (Linux-6.18.65-x86_64-with-glibc2.39)",
-  "processor": "x86_64",
-  "cpu_count_logical": 4,
-  "ram_total_gb": 15.64,
-  "python_version": "3.12.16",
+  "timestamp_utc": "2026-12-27T14:10:42.609462+00:00",
+  "os": "Windows 11 (Windows-11-10.0.26300-SP0)",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "cpu_count_physical": 8,
+  "cpu_count_logical": 12,
+  "ram_total_gb": 15.68,
+  "python_version": "3.12.10",
+  "package_versions": {
+    "llama-cpp-python": "0.3.19",
+    "sentence-transformers": "6.3.0",
+    "torch": "2.16.0+cpu",
+    "faiss-cpu": "1.16.1",
+    "pymupdf": "2.3",
+    "rank-bm25": "0.2.2",
+    "streamlit": "1.69.0"
+  },
   "llm_model": "Qwen2.5-1.5B-Instruct (Q4_K_M GGUF)",
   "llm_params": "1.54B (1.31B non-embedding)",
   "llm_license": "Apache 2.0",
@@ -18,7 +28,7 @@
     "n_gpu_layers": 0,
     "warmed_up": true
   },
-  "memory_method": "Process RSS measured via psutil.Process(os.getpid()).memory_info().rss (MB) before model load, after warmup, after each query, and peak RSS across run.",
-  "memory_mb_start": 170.9,
-  "memory_mb_after_llm_load": 2018.0
+  "memory_method": "Process RSS measured via psutil.Process(os.getpid()).memory_info().rss (MB) before model load, after model load, after retriever load, after warmup, after each query, and peak RSS across run.",
+  "memory_mb_start": 116.4,
+  "memory_mb_after_llm_load": 1484.1
 }

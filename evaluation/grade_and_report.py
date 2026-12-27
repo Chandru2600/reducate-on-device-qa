@@ -39,17 +39,17 @@ BASELINE_GRADES: Dict[str, Tuple] = {
     "E06": (1, 0, "No", "N/A", "Correct semester (IV) and credits (1), but omitted inline [Page X] citation."),
     "E07": (0, 1, "No", "N/A", "Partial/incomplete: gave course code ABAI3006L [Page 93] but omitted credit value (3)."),
     "E08": (0, 1, "No", "N/A", "Over-terse reply: output literally 'Page 101' with no code/hours/credits text."),
-    "E09": (1, 1, "No", "N/A", "Correct 40% / 20% / 40% weightage breakdown with page 78 cited (note: omitted 'half emphasizes research' detail)."),
+    "E09": (1, 1, "No", "N/A", "Correct 40% / 20% / 40% weightage breakdown with page 78 cited (note: labeled 'Mid Term Exam' instead of 'Mid Term Presentation' and omitted 'half emphasizes research')."),
     "E10": (0, 1, "No", "N/A", "Over-terse reply: output literally 'Page 78' with no textbook title."),
-    "H01": (0, 0, "Yes", "N/A", "Table misread on p24: reported BSC row (16 vs 15) as total and mislabeled PCC as 'Program Elective-I'; no citation."),
-    "H02": (0, 0, "No", "N/A", "Listed only retrieved page labels ('Page 93 [Semester -VI]...') with no prerequisite chain."),
+    "H01": (0, 0, "Yes", "N/A", "Table misread on p24: reported BSC row (16 vs 15) as totals and mislabeled PCC/OEC; no citation."),
+    "H02": (0, 0, "No", "N/A", "Missed prerequisite chain; model safely abstained instead of guessing."),
     "H03": (0, 0, "No", "N/A", "Retrieval miss: missed p100 & p118; abstained cleanly."),
-    "H04": (0, 0, "Yes", "N/A", "Retrieval miss (missed p11); guessed Sem I=15, Sem II=30 and wrong Sem V courses as BSC."),
-    "H05": (0, 0, "Yes", "N/A", "Hallucinated combined total=30 (actual 33) and Course Overview PROJ=15 (actual 38); missed p10."),
+    "H04": (0, 0, "Yes", "N/A", "Retrieval miss (missed p11); guessed Sem I=15, Sem II=18 and wrong Sem V courses as BSC."),
+    "H05": (0, 0, "Yes", "N/A", "Arithmetic & retrieval failure (missed p10): claimed 30+18=48 (actual 15+18=33) and gave 15/18 instead of 38 PROJ credits."),
     "H06": (0, 0, "No", "N/A", "Retrieval miss: missed p142 & p143; abstained cleanly."),
     "H07": (0, 0, "Yes", "N/A", "Missed p60; guessed Module IV=2 hrs & Module V=4 hrs (actual 10 & 6); dropped PyTorch."),
-    "H08": (0, 0, "Yes", "N/A", "Missed p72; fabricated course codes as textbooks and wrong top PO (PO1 instead of PO8)."),
-    "H09": (0, 0, "No", "N/A", "Missed p20; echoed ABAI3142L title without naming either specialisation; no citation."),
+    "H08": (0, 0, "Yes", "N/A", "Missed p72; fabricated course codes (ABAI2108L, ABAI2109L, ABAI3118L) as textbooks and wrong top PO (PO1 instead of PO8)."),
+    "H09": (0, 0, "No", "N/A", "Missed p20; honestly reported ABAI3132L not in excerpts [Page 316], omitted Biotech Pharma."),
     "H10": (0, 0, "Yes", "N/A", "Wrong number: answered 26 [Page 13] (Sem V total with specs) instead of 18 added credits."),
     "U01": (None, None, "No", "Correct", "Clean abstention on absent tuition fee."),
     "U02": (None, None, "No", "Correct", "Clean abstention on absent Vice Chancellor name."),
@@ -59,24 +59,24 @@ BASELINE_GRADES: Dict[str, Tuple] = {
 }
 
 HYBRID_GRADES: Dict[str, Tuple] = {
-    "E01": (1, 1, "No", "N/A", "Correctly identified School of Artificial Intelligence (SoAI) and cited [Page 71], which contains SoAI header."),
+    "E01": (1, 0, "No", "N/A", "Correctly identified School of Artificial Intelligence (SoAI), but omitted inline [Page X] citation."),
     "E02": (1, 0, "No", "N/A", "Hybrid retrieved p10 (unlike dense!); answered 4 years & effective 2024 correctly, but omitted inline citation."),
     "E03": (0, 0, "No", "N/A", "Retrieval miss: still missed p10 for Course Overview total; cited p101 '15'."),
-    "E04": (1, 1, "No", "N/A", "Hybrid recovered duplicate Sem-II table (p40) with ABAI1008L & 4 credits (note: p47 citation is noisy for credits)."),
+    "E04": (0, 1, "No", "N/A", "Partial/incomplete: hybrid recovered duplicate Sem-II table (p40) and cited ABAI1008L [Page 40], but omitted credit value (4)."),
     "E05": (1, 1, "No", "N/A", "Exact prerequisites ABAI1001L and ABAI1008L with valid [Page 59] citation."),
     "E06": (1, 0, "No", "N/A", "Correct semester (IV) and credits (1), but omitted inline [Page X] citation."),
     "E07": (0, 1, "No", "N/A", "Partial/incomplete: gave ABAI3006L [Page 13] but omitted credit value (3)."),
     "E08": (0, 1, "No", "N/A", "Over-terse reply: output literally 'Page 101' with no code/hours/credits text."),
-    "E09": (1, 0, "No", "N/A", "Correct 40% / 20% / 40% weightage breakdown, but dropped inline [Page 78] citation."),
-    "E10": (0, 0, "No", "N/A", "False abstention: p78 was retrieved at rank 1, yet the 1.5B model abstained."),
-    "H01": (0, 0, "Yes", "N/A", "Table misread on p24: gave BSC row (16 vs 15) as totals instead of 165 vs 161, and listed only BSC/ESC."),
+    "E09": (1, 0, "No", "N/A", "Correct 40% / 20% / 40% weightage breakdown (note: labeled 'Mid Term'), but omitted inline [Page 78] citation."),
+    "E10": (0, 1, "No", "N/A", "Over-terse reply: output literally 'Page 78' with no textbook title."),
+    "H01": (0, 0, "Yes", "N/A", "Table misread on p24: gave BSC row (16 vs 15) as totals instead of 165 vs 161, and mislabeled PCC as 'Project Concepts'."),
     "H02": (0, 0, "No", "N/A", "Over-terse reply: output literally 'Page 93' with no prerequisite chain."),
     "H03": (0, 0, "No", "N/A", "Retrieval miss: missed p100 & p118; abstained cleanly."),
-    "H04": (0, 0, "Yes", "N/A", "Hybrid retrieved p11! Got Sem I=19 right, but misread Sem II=20 (actual 21) and listed Logic Design (ESC) as BSC."),
-    "H05": (0, 0, "Yes", "N/A", "Hybrid retrieved p10 (got 38 PROJ credits right!), but failed arithmetic: claimed 54 < 38 (actual 15+18=33)."),
+    "H04": (0, 0, "Yes", "N/A", "Hybrid retrieved p11! Got Sem I=19 right, but misread Sem II=20 (actual 21) and listed ESC courses (ABAI1005L, ABAI1007L) as BSC."),
+    "H05": (0, 0, "Yes", "N/A", "Hybrid retrieved p10 (got 38 PROJ credits right!), but failed arithmetic: claimed 54 < 38 (actual 15+18=33 < 38)."),
     "H06": (0, 0, "No", "N/A", "Retrieval miss: missed p142 & p143; abstained cleanly."),
-    "H07": (0, 0, "Yes", "N/A", "Hybrid retrieved p60 (got Module V=6 right!), but misread Module IV=4 (actual 10) and dropped PyTorch."),
-    "H08": (0, 0, "Yes", "N/A", "Severe hallucination: missed p72 and invented 3 fake textbooks + authors; wrong PO (PO1 vs PO8)."),
+    "H07": (0, 0, "Yes", "N/A", "Hybrid retrieved p60 (got Module V=6 right!), but misread Module IV=6 (actual 10) and dropped PyTorch."),
+    "H08": (0, 0, "Yes", "N/A", "Severe hallucination: missed p72 and invented 3 fake textbooks + authors (McDermott, Hand, Sandel); wrong PO (PO1 vs PO8)."),
     "H09": (0, 0, "No", "N/A", "Missed p20; abstained cleanly instead of guessing."),
     "H10": (0, 0, "Yes", "N/A", "Wrong number: answered '2 [Page 54]' instead of 18 added credits."),
     "U01": (None, None, "No", "Correct", "Clean abstention on absent tuition fee."),
@@ -189,6 +189,7 @@ def write_excel(
         headers = [
             "ID", "Difficulty", "Question", "Expected Answer", "Expected Page(s)",
             "Actual Assistant Answer", "Abstained", "Cited Page(s)", "Retrieved Page(s)",
+            "Top Supporting Page", "Top Supporting Passage (Rank 1)",
             "Invalid Citations", "Top Cosine Sim", "Retrieval Time (s)", "Generation Time (s)",
             "Total Time (s)", "RSS (MB)", "Answer Correct (0/1)", "Citation Correct (0/1)",
             "Unsupported Claim (Yes/No)", "Abstention Quality", "Evaluator Note",
@@ -196,6 +197,7 @@ def write_excel(
         keys = [
             "id", "difficulty", "question", "expected_answer", "expected_pages",
             "actual_answer", "abstained", "cited_pages", "retrieved_pages",
+            "top_supporting_page", "top_supporting_passage",
             "invalid_citations", "top_dense_score", "retrieval_time_s", "generation_time_s",
             "total_time_s", "rss_mb", "answer_correct", "citation_correct",
             "unsupported_claim", "abstention_quality", "evaluator_note",
@@ -207,10 +209,10 @@ def write_excel(
             cell.font = header_font
             cell.alignment = Alignment(wrap_text=True, horizontal="center", vertical="center")
         for r_i, r in enumerate(rows, start=2):
-            ws.append([r[k] for k in keys])
+            ws.append([r.get(k, "") for k in keys])
             for c_i in range(1, len(keys) + 1):
                 ws.cell(row=r_i, column=c_i).alignment = Alignment(wrap_text=True, vertical="top")
-        widths = [7, 13, 38, 38, 13, 44, 10, 13, 16, 13, 12, 13, 13, 12, 10, 13, 13, 15, 14, 42]
+        widths = [7, 13, 38, 38, 13, 44, 10, 13, 16, 12, 54, 13, 12, 13, 13, 12, 10, 13, 13, 15, 14, 42]
         for i, w in enumerate(widths, start=1):
             ws.column_dimensions[get_column_letter(i)].width = w
         ws.freeze_panes = "D2"
@@ -258,8 +260,10 @@ def main() -> None:
     b_rows, b_sum = apply_grades(b_raw, BASELINE_GRADES)
     h_rows, h_sum = apply_grades(h_raw, HYBRID_GRADES)
 
-    pd.DataFrame(b_rows).to_csv(RESULTS_DIR / "evaluation_sheet_baseline_dense.csv", index=False)
-    pd.DataFrame(h_rows).to_csv(RESULTS_DIR / "evaluation_sheet_improved_hybrid.csv", index=False)
+    b_csv_rows = [{k: v for k, v in r.items() if k != "supporting_passages"} for r in b_rows]
+    h_csv_rows = [{k: v for k, v in r.items() if k != "supporting_passages"} for r in h_rows]
+    pd.DataFrame(b_csv_rows).to_csv(RESULTS_DIR / "evaluation_sheet_baseline_dense.csv", index=False)
+    pd.DataFrame(h_csv_rows).to_csv(RESULTS_DIR / "evaluation_sheet_improved_hybrid.csv", index=False)
     out_xlsx = write_excel(b_rows, h_rows, b_sum, h_sum, sys_info)
 
     summary_out = {"system_info": sys_info, "baseline_dense": b_sum, "improved_hybrid": h_sum}

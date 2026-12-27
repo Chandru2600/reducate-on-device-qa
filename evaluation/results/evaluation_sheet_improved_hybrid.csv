@@ -1,42 +1,1225 @@
-id,difficulty,question,expected_answer,expected_pages,key_facts,actual_answer,abstained,cited_pages,invalid_citations,retrieved_pages,top_dense_score,retrieval_time_s,generation_time_s,total_time_s,prompt_tokens,completion_tokens,rss_mb,warning,answer_correct,citation_correct,unsupported_claim,abstention_quality,evaluator_note
-E01,easy,Which school offers the B.Tech in Artificial Intelligence program described in this document?,School of Artificial Intelligence (SoAI) at Bennett University.,"1,10","['School of Artificial Intelligence', 'SoAI']",The B.Tech in Artificial Intelligence program described in this document is offered by the School of Artificial Intelligence (SoAI). [Page 71],False,71,,"71,152,312,1",0.7041,0.5408,9.3463,9.8872,593,30,2609.2,,1.0,1.0,No,N/A,"Correctly identified School of Artificial Intelligence (SoAI) and cited [Page 71], which contains SoAI header."
-E02,easy,What is the duration of the B.Tech in Artificial Intelligence program and from which year is this syllabus effective?,"4 years, effective from 2024 (Batch 2024-28).","1,10","['4 years', '2024']","The duration of the B. Tech in Artificial Intelligence program is 4 years, and this syllabus is effective from 2024.",False,,,"3,10,53,35",0.5858,0.4974,15.0432,15.5407,923,29,2611.9,Model did not include an inline [Page X] citation; check retrieved source passages below.,1.0,0.0,No,N/A,"Hybrid retrieved p10 (unlike dense!); answered 4 years & effective 2024 correctly, but omitted inline citation."
-E03,easy,How many total credits are listed for graduation in the Course Overview table?,165 credits.,10,['165'],15 [Page 101],False,101,,"101,14,54,13",0.6418,0.8866,14.2676,15.1544,927,9,2612.3,,0.0,0.0,No,N/A,Retrieval miss: still missed p10 for Course Overview total; cited p101 '15'.
-E04,easy,What is the course code and credit value of 'Probability & Statistics' in Semester II?,"ABAI1008L, 4 credits (L-T-P: 2-1-2).","11,40","['ABAI1008L', '4']",ABAI1008L [Page 40] and 4 credits [Page 47].,False,"40,47",,"40,101,14,47",0.634,0.4689,13.9943,14.4633,876,23,2614.5,,1.0,1.0,No,N/A,Hybrid recovered duplicate Sem-II table (p40) with ABAI1008L & 4 credits (note: p47 citation is noisy for credits).
-E05,easy,What are the prerequisites for the Machine Learning course (ABAI2005L)?,ABAI1001L and ABAI1008L.,"12,59","['ABAI1001L', 'ABAI1008L']",The prerequisites for the Machine Learning course (ABAI2005L) are ABAI1001L and ABAI1008L. [Page 59],False,59,,"59,40,225,233",0.6365,0.5351,20.6968,21.2319,1122,41,2616.0,,1.0,1.0,No,N/A,Exact prerequisites ABAI1001L and ABAI1008L with valid [Page 59] citation.
-E06,easy,"In which semester is 'Ethics and Legal Issues in AI' (ABAI2002L) offered, and how many credits is it?","Semester IV, 1 credit (L-T-P: 1-0-0).","12,70","['IV', '1']",ABAI2002L is offered in Semester-IV and it has 1 credit.,False,,,"70,12,71",0.6419,0.5513,23.4551,24.0067,1215,20,2616.7,Model did not include an inline [Page X] citation; check retrieved source passages below.,1.0,0.0,No,N/A,"Correct semester (IV) and credits (1), but omitted inline [Page X] citation."
-E07,easy,What is the course code and credit value of 'Generative AI' in Semester VI?,"ABAI3006L, 3 credits (L-T-P: 2-0-2).","13,93","['ABAI3006L', '3']",ABAI3006L [Page 13],False,13,,"93,13,99,14",0.5957,0.4722,20.18,20.6522,1175,13,2617.0,,0.0,1.0,No,N/A,Partial/incomplete: gave ABAI3006L [Page 13] but omitted credit value (3).
-E08,easy,"What are the course code, practical hours (P), and credits for 'Internship/Research Project-II' in Semester VIII?","ABAI4099J, 36 practical hours (0-0-36), 18 credits.","14,101","['ABAI4099J', '36', '18']",Page 101,False,101,,"14,101,93,13",0.7544,0.4918,19.6768,20.1686,1178,5,2618.5,,0.0,1.0,No,N/A,Over-terse reply: output literally 'Page 101' with no code/hours/credits text.
+id,difficulty,question,expected_answer,expected_pages,key_facts,actual_answer,abstained,cited_pages,invalid_citations,retrieved_pages,top_supporting_page,top_supporting_passage,top_dense_score,retrieval_time_s,generation_time_s,total_time_s,prompt_tokens,completion_tokens,rss_mb,warning,answer_correct,citation_correct,unsupported_claim,abstention_quality,evaluator_note
+E01,easy,Which school offers the B.Tech in Artificial Intelligence program described in this document?,School of Artificial Intelligence (SoAI) at Bennett University.,"1,10","['School of Artificial Intelligence', 'SoAI']",The B.Tech in Artificial Intelligence program described in this document is offered by the School of Artificial Intelligence (SoAI).,False,,,"71,152,312,1",71,", and Techniques for achieving transparency
+in AI models.
+
+Name of Program
+B.tech in Artificial Intelligence
+Course Name
+Ethics & Legal Issues in AI
+L T P C
+Owning School/Department
+School of Artificial Intelligence (SoAI)
+1 0 0 1
+Pre-requisites/Exposure
+Basic knowledge of AI",0.7041,0.3817,4.5866,4.9684,593,24,2186.7,Model did not include an inline [Page X] citation; check retrieved source passages below.,1.0,0.0,No,N/A,"Correctly identified School of Artificial Intelligence (SoAI), but omitted inline [Page X] citation."
+E02,easy,What is the duration of the B.Tech in Artificial Intelligence program and from which year is this syllabus effective?,"4 years, effective from 2024 (Batch 2024-28).","1,10","['4 years', '2024']","The duration of the B. Tech in Artificial Intelligence program is 4 years, and this syllabus is effective from 2024.",False,,,"3,10,53,35",3,"3
+
+Objectives
+
+The aim and scope of the B. Tech program in Artificial Intelligence (AI) is to equip and prepare
+students with comprehensive knowledge of the fundamental mathematical and computational
+aspects of AI to drive the next generation of novel research in the domain, while simultaneously
+accruing practical skills in the current state-of-the-art AI technologies. Through a blend of
+theoretical understanding and hands-on experience, graduates will be prepared for impactful
+careers across various industries and research domains. They will possess the flexibility to
+explore diverse fields such as Defense, Finance Technology (Fintech), Healthcare,",0.5858,0.5066,8.4507,8.9573,923,29,2186.5,Model did not include an inline [Page X] citation; check retrieved source passages below.,1.0,0.0,No,N/A,"Hybrid retrieved p10 (unlike dense!); answered 4 years & effective 2024 correctly, but omitted inline citation."
+E03,easy,How many total credits are listed for graduation in the Course Overview table?,165 credits.,10,['165'],15 [Page 101],False,101,,"101,14,54,13",101,"YEAR - IV
+
+Semester -VII
+
+S. No
+Course Code Course Title
+Pre-
+Requisites
+L
+T
+P
+Total
+Credits
+Category*
+2
+ABAI4098J
+Internship/Research Project-I
+0
+0
+30
+15
+PROJ
+Total Credits in Semester -VII
+15
+
+Semester -VIII
+
+S. No
+Course Code Course Title
+Pre-
+Requisites
+L
+T
+P
+Total
+Credits
+Category*
+1
+ABAI4099J
+Internship/Research Project-II
+0
+0
+36
+18
+PROJ
+Total Credits in Semester -VIII
+18",0.6418,0.2917,7.3465,7.6383,927,9,2178.4,,0.0,0.0,No,N/A,Retrieval miss: still missed p10 for Course Overview total; cited p101 '15'.
+E04,easy,What is the course code and credit value of 'Probability & Statistics' in Semester II?,"ABAI1008L, 4 credits (L-T-P: 2-1-2).","11,40","['ABAI1008L', '4']",ABAI1008L [Page 40],False,40,,"40,101,14,47",40,"Semester-II
+
+S. No
+Course Code
+Course Title
+Pre-
+Requisites
+L
+T
+P
+Credits
+Category*
+1
+ABAI1002L
+Calculus-2 & Differential
+Equations
+
+3
+1
+0
+4
+BSC
+2
+ABAI1004L
+Signals & Systems
+
+2
+1
+2
+4
+ESC
+3
+ABAI1006L
+Object-Oriented Programming
+using C++
+
+2
+0
+2
+3
+PCC
+4
+ABAI1008L
+Probability & Statistics
+
+2
+1
+2
+4
+PCC
+5
+ABAI1010L
+Foundations of AI Programming
+using Python
+
+2
+0
+2
+3
+PCC
+6
+ABAI1012P
+Seminars in AI, Creative
+Writing & Life Skill
+
+0
+0
+2
+1
+HSMC
+7
+ABAI1014L
+Entropy & Information
+
+2
+0
+0
+2
+PCC
+
+Total Credits in Semester – II
+
+21",0.634,0.3628,6.948,7.3108,876,13,2178.3,,0.0,1.0,No,N/A,"Partial/incomplete: hybrid recovered duplicate Sem-II table (p40) and cited ABAI1008L [Page 40], but omitted credit value (4)."
+E05,easy,What are the prerequisites for the Machine Learning course (ABAI2005L)?,ABAI1001L and ABAI1008L.,"12,59","['ABAI1001L', 'ABAI1008L']",The prerequisites for the Machine Learning course (ABAI2005L) are ABAI1001L and ABAI1008L. [Page 59],False,59,,"59,40,225,233",59,"ABAI2005L
+
+Name of Program
+
+B. Tech in Artificial Intelligence
+Course Content
+Machine Learning
+L T P
+C
+Owning School/Department
+School of Artificial Intelligence
+(SoAI)
+3 0
+2
+4
+Pre-requisites/Exposure
+ABAI1001L, ABAI1008L
+
+Course Outcomes (COs)
+On completion of this course, the students will be able to:
+
+CO1: Understand the fundamental principles and concepts of machine learning.
+CO2: Implement and evaluate supervised and unsupervised learning algorithms.
+CO3: Apply appropriate machine learning techniques to solve classification, regression,
+clustering, and reinforcement learning problems.
+CO4: Utilize popular machine learning libraries and frameworks such as scikit-learn, TensorFlow,",0.6365,0.4063,10.7067,11.113,1122,41,2180.9,,1.0,1.0,No,N/A,Exact prerequisites ABAI1001L and ABAI1008L with valid [Page 59] citation.
+E06,easy,"In which semester is 'Ethics and Legal Issues in AI' (ABAI2002L) offered, and how many credits is it?","Semester IV, 1 credit (L-T-P: 1-0-0).","12,70","['IV', '1']",ABAI2002L is offered in Semester-IV and it has 1 credit.,False,,,"70,12,71",70,"Semester -IV
+
+S. No
+Course Code
+Course Title
+Pre-
+Requisites
+L
+T
+P
+Total
+Credits
+Category*
+1
+ABAI2002L
+Ethics and Legal Issues in AI
+
+1
+0
+0
+1
+HSMC
+2
+ABAI2004L
+Computer Networks &
+Applications
+ABAI2013L
+2
+0
+2
+3
+PCC
+3
+ABAI2006L
+Embedded Systems
+ABAI2013L
+2
+0
+2
+3
+PCC
+4
+ABAI2008L
+Deep Learning
+ABAI2005L
+3
+0
+2
+4
+PCC
+5
+ABAI2010L
+Image Processing
+ABAI1004L
+2
+0
+2
+3
+PCC
+6
+ABAI2012L
+Design and Analysis of
+Algorithms
+ABAI2003L
+2
+0
+2
+3
+PCC
+7
+ABAI2014L
+Automata & AI
+ABAI2001L
+2
+0
+2
+3
+PCC
+8
+-
+Open Elective-I
+
+3
+0
+0
+3
+OEC
+
+Total Credits in Semester-IV
+
+23
+
+Specialisation/Honours Course-II
+
+3
+0
+0
+3
+
+Total Credits in Semester-IV (with Specialisation/Honours)
+
+26",0.6419,0.3748,10.8942,11.269,1215,20,2183.3,Model did not include an inline [Page X] citation; check retrieved source passages below.,1.0,0.0,No,N/A,"Correct semester (IV) and credits (1), but omitted inline [Page X] citation."
+E07,easy,What is the course code and credit value of 'Generative AI' in Semester VI?,"ABAI3006L, 3 credits (L-T-P: 2-0-2).","13,93","['ABAI3006L', '3']",ABAI3006L [Page 13],False,13,,"93,13,99,14",93,"Semester -VI
+
+S. No Course Code
+Course Title
+Pre-
+Requisites
+L
+T
+P
+Total
+Credits
+Category*
+1
+ABAI3002L
+Cyber Security
+ABAI2004L
+2
+0
+2
+3
+PCC
+2
+ABAI3004L
+Distributed AI
+ABAI2004L,
+ABAI2005L,
+ABAI2008L
+2
+0
+2
+3
+PCC
+3
+ABAI3006L
+Generative AI
+ABAI2005L,
+ABAI2008L
+2
+0
+2
+3
+PCC
+4
+ABAI3091J
+Capstone Project
+
+0
+0
+6
+3
+PROJ
+5
+
+Program Elective-IV
+
+2
+0
+2
+3
+PEC
+6
+
+Program Elective-V
+
+2
+0
+2
+3
+PEC
+7
+
+Program Elective-VI
+
+2
+0
+2
+3
+PEC
+
+Total Credits in Semester -VI
+
+21
+
+Specialisation/Honours Course -V
+
+2
+0
+2
+3
+
+Specialisation/Honours Course -VI
+
+2
+0
+2
+3
+
+Total Credits in Semester – VI(with Minors)
+
+27
+
+ABAI3096J
+Summer Internship",0.5957,0.3491,9.2612,9.6103,1175,13,2181.6,,0.0,1.0,No,N/A,Partial/incomplete: gave ABAI3006L [Page 13] but omitted credit value (3).
+E08,easy,"What are the course code, practical hours (P), and credits for 'Internship/Research Project-II' in Semester VIII?","ABAI4099J, 36 practical hours (0-0-36), 18 credits.","14,101","['ABAI4099J', '36', '18']",Page 101,False,101,,"14,101,93,13",14,"14
+
+YEAR - IV
+
+Semester -VII
+
+S. No Course Code
+Course Title
+Pre-
+Requisites
+L
+T
+P
+Total
+Credits
+Category*
+2
+ABAI4098J
+Internship/Research Project-I
+
+0
+0
+30
+15
+PROJ
+
+Total Credits in Semester -VII
+
+15
+
+Semester -VIII
+
+S. No Course Code
+Course Title
+Pre-
+Requisites
+L
+T
+P
+Total
+Credits
+Category*
+1
+ABAI4099J
+Internship/Research Project-II
+
+0
+0
+36
+18
+PROJ
+
+Total Credits in Semester -VIII
+
+18",0.7544,0.2992,8.7275,9.0267,1178,5,2181.6,,0.0,1.0,No,N/A,Over-terse reply: output literally 'Page 101' with no code/hours/credits text.
 E09,easy,What is the assessment scheme weightage breakdown for Deep Learning (ABAI2008L)?,"Internal Assessment: 40% (half emphasizes research), Mid Term Presentation: 20%, End Exam: 40%.",78,"['40', '20', '40']","The assessment scheme weightage breakdown for Deep Learning (ABAI2008L) is as follows:
 - Internal Assessment: 40%
 - Mid Term: 20%
-- End Exam: 40%",False,,,"78,122,242,114",0.7015,0.5317,18.0658,18.5976,839,46,2620.5,Model did not include an inline [Page X] citation; check retrieved source passages below.,1.0,0.0,No,N/A,"Correct 40% / 20% / 40% weightage breakdown, but dropped inline [Page 78] citation."
-E10,easy,"Name the textbook by I. Goodfellow, Y. Bengio, and A. Courville listed under Deep Learning (ABAI2008L).","""Deep Learning,"" Cambridge, MIT Press, 2016.",78,"['Deep Learning', 'MIT Press', '2016']",I could not find this in the document. The retrieved passages do not contain enough evidence to answer this question reliably.,True,,,"78,122,60",0.6843,0.5613,13.3497,13.9111,853,9,2622.9,,0.0,0.0,No,N/A,"False abstention: p78 was retrieved at rank 1, yet the 1.5B model abstained."
-H01,hard,"How does the 'Total Number of credits as Regulatory body' compare with the 'Total Number of credits as per curriculum' on the Summary of BTech AI Curriculum page, and which categories differ?","Regulatory body total is 165 vs curriculum total 161. Differences: BSC (16 vs 15), ESC (8 vs 7), PEC (16 vs 18), PROJ (38 vs 36), and HSMC (10 vs 8 [6+2]). PCC (71), OEC (6), and MC (0) match.",24,"['165', '161', 'BSC', 'ESC', 'PEC', 'PROJ', 'HSMC']","The 'Total Number of credits as Regulatory body' is 16, while the 'Total Number of credits as per curriculum' is 15. The categories that differ are BSC (Basic Sciences) and ESC (Engineering Sciences).",False,,,"24,162,10,25",0.8527,0.6762,18.8948,19.5711,1007,48,2625.3,Model did not include an inline [Page X] citation; check retrieved source passages below.,0.0,0.0,Yes,N/A,"Table misread on p24: gave BSC row (16 vs 15) as totals instead of 165 vs 161, and listed only BSC/ESC."
-H02,hard,Trace the prerequisite chain from Year I courses to 'Distributed AI' (ABAI3004L) in Semester VI.,"ABAI3004L requires ABAI2004L (Computer Networks, prereq ABAI2013L Operating Systems), ABAI2005L (Machine Learning, prereqs ABAI1001L and ABAI1008L), and ABAI2008L (Deep Learning, prereq ABAI2005L).","12,13,93,96","['ABAI2004L', 'ABAI2005L', 'ABAI2008L', 'ABAI1001L', 'ABAI1008L']",Page 93,False,93,,"93,13,14,101",0.6002,0.5733,19.9406,20.5139,1179,4,2627.4,,0.0,0.0,No,N/A,Over-terse reply: output literally 'Page 93' with no prerequisite chain.
-H03,hard,Compare the core Semester VI course 'Generative AI' (ABAI3006L) with the Semester V elective 'Large Language Models' (ABAI3057L) in terms of lecture hours assigned to Module 4 ('Building Real-Life Applications and Deployment').,"ABAI3006L allocates 4 hours to Module 4 (page 100), whereas ABAI3057L allocates 7 lecture hours to Module 4 (page 118).","100,118","['4', '7']",I could not find this in the document. The retrieved passages do not contain enough evidence to answer this question reliably.,True,,,"93,13,110,70",0.5768,0.7477,15.4433,16.1911,1480,9,2630.1,,0.0,0.0,No,N/A,Retrieval miss: missed p100 & p118; abstained cleanly.
-H04,hard,Compare Semester I and Semester II base total credits and list all BSC (Basic Sciences) courses across Year I.,"Semester I has 19 credits and Semester II has 21 credits. Year I BSC courses are ABAI1001L (Calculus-1 & Linear Algebra, 4 credits) and ABAI1003L (Optics, Waves & Quantum Mechanics, 4 credits) in Sem I, and ABAI1002L (Calculus-2 & Differential Equations, 4 credits) in Sem II.",11,"['19', '21', 'ABAI1001L', 'ABAI1003L', 'ABAI1002L']","Semester I total credits: 19
-Semester II total credits: 20
+- End Exam: 40%",False,,,"78,122,242,114",78,"Goodfellow, Y. Bengio, and A. Courville, ""Deep Learning,"" Cambridge, MIT Press, 2016
+Reference Books/Learning Resources:
+1. Aston Zhang, Zack C. Lipton, Mu Li and Alex J. Smola, Dive into Deep Learning (1 ed.), Corwin, 2019
+2. Recent research articles/white paper.
+
+Assessment Scheme:
+
+Components
+Internal Assessment*
+Mid Term
+Presentation
+End
+Exam
+Total
+Weightage
+(%)
+40 (Half of the assessment
+emphasizes research)
+20
+40
+100",0.7015,0.365,7.4549,7.82,839,46,2183.5,Model did not include an inline [Page X] citation; check retrieved source passages below.,1.0,0.0,No,N/A,"Correct 40% / 20% / 40% weightage breakdown (note: labeled 'Mid Term'), but omitted inline [Page 78] citation."
+E10,easy,"Name the textbook by I. Goodfellow, Y. Bengio, and A. Courville listed under Deep Learning (ABAI2008L).","""Deep Learning,"" Cambridge, MIT Press, 2016.",78,"['Deep Learning', 'MIT Press', '2016']",Page 78,False,78,,"78,122,60",78,"Compact Convolutional Filters, Knowledge Distillation
+
+Experiments:
+
+Basic Machine Learning Model, Artificial Neural Network (ANN) Implementation, Optimization Techniques,
+Regularization Techniques, Hyperparameter Tuning, Data Augmentation, Convolutional Neural Network (CNN)
+Basics, Advanced CNN Architectures, Object Detection, Image Segmentation, Generative Adversarial Networks
+(GANs), Variational Auto-Encoders (VAEs), Deep Reinforcement Learning, Model Optimization for
+Deployment.
+
+Textbooks/Learning Resources:
+1. I. Goodfellow, Y. Bengio, and A. Courville, ""Deep Learning,"" Cambridge, MIT Press, 2016
+Reference Books/Learning Resources:",0.6843,0.3477,5.7169,6.0647,853,4,2185.5,,0.0,1.0,No,N/A,Over-terse reply: output literally 'Page 78' with no textbook title.
+H01,hard,"How does the 'Total Number of credits as Regulatory body' compare with the 'Total Number of credits as per curriculum' on the Summary of BTech AI Curriculum page, and which categories differ?","Regulatory body total is 165 vs curriculum total 161. Differences: BSC (16 vs 15), ESC (8 vs 7), PEC (16 vs 18), PROJ (38 vs 36), and HSMC (10 vs 8 [6+2]). PCC (71), OEC (6), and MC (0) match.",24,"['165', '161', 'BSC', 'ESC', 'PEC', 'PROJ', 'HSMC']","The 'Total Number of credits as Regulatory body' is 16, while the 'Total Number of credits as per curriculum' is 15. The categories that differ are BSC (Basic Sciences) and PCC (Project Concepts).",False,,,"24,162,10,25",24,"24
+
+Summary of BTech AI Curriculum
+
+S. No.
+Category
+Total Number of credits as Regulatory
+body
+Total Number of credits
+as per curriculum
+1
+BSC
+16
+15
+2
+ESC
+08
+07
+3
+PCC
+71
+71
+4
+PEC
+16
+18
+5
+OEC
+06
+06
+6
+PROJ
+38
+36
+7
+MC
+0
+0
+8
+HSMC
+10
+8 (6+2)
+
+165
+161",0.8527,0.4476,8.8016,9.2492,1007,49,2187.9,Model did not include an inline [Page X] citation; check retrieved source passages below.,0.0,0.0,Yes,N/A,"Table misread on p24: gave BSC row (16 vs 15) as totals instead of 165 vs 161, and mislabeled PCC as 'Project Concepts'."
+H02,hard,Trace the prerequisite chain from Year I courses to 'Distributed AI' (ABAI3004L) in Semester VI.,"ABAI3004L requires ABAI2004L (Computer Networks, prereq ABAI2013L Operating Systems), ABAI2005L (Machine Learning, prereqs ABAI1001L and ABAI1008L), and ABAI2008L (Deep Learning, prereq ABAI2005L).","12,13,93,96","['ABAI2004L', 'ABAI2005L', 'ABAI2008L', 'ABAI1001L', 'ABAI1008L']",Page 93,False,93,,"93,13,14,101",93,"Semester -VI
+
+S. No Course Code
+Course Title
+Pre-
+Requisites
+L
+T
+P
+Total
+Credits
+Category*
+1
+ABAI3002L
+Cyber Security
+ABAI2004L
+2
+0
+2
+3
+PCC
+2
+ABAI3004L
+Distributed AI
+ABAI2004L,
+ABAI2005L,
+ABAI2008L
+2
+0
+2
+3
+PCC
+3
+ABAI3006L
+Generative AI
+ABAI2005L,
+ABAI2008L
+2
+0
+2
+3
+PCC
+4
+ABAI3091J
+Capstone Project
+
+0
+0
+6
+3
+PROJ
+5
+
+Program Elective-IV
+
+2
+0
+2
+3
+PEC
+6
+
+Program Elective-V
+
+2
+0
+2
+3
+PEC
+7
+
+Program Elective-VI
+
+2
+0
+2
+3
+PEC
+
+Total Credits in Semester -VI
+
+21
+
+Specialisation/Honours Course -V
+
+2
+0
+2
+3
+
+Specialisation/Honours Course -VI
+
+2
+0
+2
+3
+
+Total Credits in Semester – VI(with Minors)
+
+27
+
+ABAI3096J
+Summer Internship",0.6002,0.2904,8.8995,9.1899,1179,4,2189.6,,0.0,0.0,No,N/A,Over-terse reply: output literally 'Page 93' with no prerequisite chain.
+H03,hard,Compare the core Semester VI course 'Generative AI' (ABAI3006L) with the Semester V elective 'Large Language Models' (ABAI3057L) in terms of lecture hours assigned to Module 4 ('Building Real-Life Applications and Deployment').,"ABAI3006L allocates 4 hours to Module 4 (page 100), whereas ABAI3057L allocates 7 lecture hours to Module 4 (page 118).","100,118","['4', '7']",I could not find this in the document. The retrieved passages do not contain enough evidence to answer this question reliably.,True,,,"93,13,110,70",93,"Semester -VI
+
+S. No Course Code
+Course Title
+Pre-
+Requisites
+L
+T
+P
+Total
+Credits
+Category*
+1
+ABAI3002L
+Cyber Security
+ABAI2004L
+2
+0
+2
+3
+PCC
+2
+ABAI3004L
+Distributed AI
+ABAI2004L,
+ABAI2005L,
+ABAI2008L
+2
+0
+2
+3
+PCC
+3
+ABAI3006L
+Generative AI
+ABAI2005L,
+ABAI2008L
+2
+0
+2
+3
+PCC
+4
+ABAI3091J
+Capstone Project
+
+0
+0
+6
+3
+PROJ
+5
+
+Program Elective-IV
+
+2
+0
+2
+3
+PEC
+6
+
+Program Elective-V
+
+2
+0
+2
+3
+PEC
+7
+
+Program Elective-VI
+
+2
+0
+2
+3
+PEC
+
+Total Credits in Semester -VI
+
+21
+
+Specialisation/Honours Course -V
+
+2
+0
+2
+3
+
+Specialisation/Honours Course -VI
+
+2
+0
+2
+3
+
+Total Credits in Semester – VI(with Minors)
+
+27
+
+ABAI3096J
+Summer Internship",0.5768,0.4726,6.7477,7.2204,1480,9,2198.6,,0.0,0.0,No,N/A,Retrieval miss: missed p100 & p118; abstained cleanly.
+H04,hard,Compare Semester I and Semester II base total credits and list all BSC (Basic Sciences) courses across Year I.,"Semester I has 19 credits and Semester II has 21 credits. Year I BSC courses are ABAI1001L (Calculus-1 & Linear Algebra, 4 credits) and ABAI1003L (Optics, Waves & Quantum Mechanics, 4 credits) in Sem I, and ABAI1002L (Calculus-2 & Differential Equations, 4 credits) in Sem II.",11,"['19', '21', 'ABAI1001L', 'ABAI1003L', 'ABAI1002L']","Semester I: 19 credits
+Semester II: 20 credits
 
 BSC courses across Year I:
-- Calculus-1 & Linear Algebra (ABAI1001L)
-- Optics, Waves & Quantum Mechanics (ABAI1003L)
-- Logic Design (ABAI1005L)",False,,,"101,14,13,11",0.6267,0.4304,24.5322,24.9627,1202,73,2632.0,Model did not include an inline [Page X] citation; check retrieved source passages below.,0.0,0.0,Yes,N/A,"Hybrid retrieved p11! Got Sem I=19 right, but misread Sem II=20 (actual 21) and listed Logic Design (ESC) as BSC."
-H05,hard,"What are the two Year IV project courses, how many combined credits do they represent, and how does that compare to the PROJ credit total in the Course Overview?","ABAI4098J (Internship/Research Project-I, 15 credits) in Sem VII and ABAI4099J (Internship/Research Project-II, 18 credits) in Sem VIII total 33 credits. The Course Overview lists 38 PROJ credits (and Page 24 lists 36 as per curriculum; Sem VI also adds 3 credits for Capstone Project ABAI3091J).","10,13,14,24,101","['ABAI4098J', 'ABAI4099J', '15', '18', '33', '38']","The two Year IV project courses are Internship/Research Project-I (ABAI4098J) and Internship/Research Project-II (ABAI4099J). They represent a combined total of 54 credits, which is less than the PROJ credit total in the Course Overview, which is 38 credits.",False,,,"14,101,10,37",0.6759,0.6061,18.3966,19.0028,946,70,2633.9,Model did not include an inline [Page X] citation; check retrieved source passages below.,0.0,0.0,Yes,N/A,"Hybrid retrieved p10 (got 38 PROJ credits right!), but failed arithmetic: claimed 54 < 38 (actual 15+18=33)."
-H06,hard,Which course code discrepancy exists for 'Open-source AI' between the Semester VI Program Elective table and its detailed syllabus header?,"The Semester VI elective table lists the code as ABAI3052L (pages 16 and 142), while the syllabus page header lists it as ASAI3052L (page 143).","16,142,143","['ABAI3052L', 'ASAI3052L']",I could not find this in the document. The retrieved passages do not contain enough evidence to answer this question reliably.,True,,,"93,13,86",0.5533,0.91,27.3488,28.2589,1441,9,2636.0,,0.0,0.0,No,N/A,Retrieval miss: missed p142 & p143; abstained cleanly.
-H07,hard,"In Machine Learning (ABAI2005L), list the lecture hours for Module IV (Reinforcement Learning) and Module V (Advanced Topics in Machine Learning), and identify the Python frameworks named in CO4.","Module IV has 10 lecture hours and Module V has 6 lecture hours (page 60). CO4 names scikit-learn, TensorFlow, and PyTorch (page 59).","59,60","['10', '6', 'scikit-learn', 'TensorFlow', 'PyTorch']","Module IV (Reinforcement Learning) has 4 lecture hours.
-Module V (Advanced Topics in Machine Learning) has 6 lecture hours.
-CO4: Utilize popular machine learning libraries and frameworks such as scikit-learn, TensorFlow.",False,,,"59,330,272,60",0.6915,0.7476,18.2562,19.0039,965,49,2638.0,Model did not include an inline [Page X] citation; check retrieved source passages below.,0.0,0.0,Yes,N/A,"Hybrid retrieved p60 (got Module V=6 right!), but misread Module IV=4 (actual 10) and dropped PyTorch."
+- ABAI1001L (Calculus-1 & Linear Algebra)
+- ABAI1003L (Optics, Waves & Quantum Mechanics)
+- ABAI1005L (Logic Design)
+- ABAI1007L (Introduction to Programming Concepts in C)",False,,,"101,14,13,11",101,"YEAR - IV
+
+Semester -VII
+
+S. No
+Course Code Course Title
+Pre-
+Requisites
+L
+T
+P
+Total
+Credits
+Category*
+2
+ABAI4098J
+Internship/Research Project-I
+0
+0
+30
+15
+PROJ
+Total Credits in Semester -VII
+15
+
+Semester -VIII
+
+S. No
+Course Code Course Title
+Pre-
+Requisites
+L
+T
+P
+Total
+Credits
+Category*
+1
+ABAI4099J
+Internship/Research Project-II
+0
+0
+36
+18
+PROJ
+Total Credits in Semester -VIII
+18",0.6267,0.2265,13.1645,13.3911,1202,87,2198.4,Model did not include an inline [Page X] citation; check retrieved source passages below.,0.0,0.0,Yes,N/A,"Hybrid retrieved p11! Got Sem I=19 right, but misread Sem II=20 (actual 21) and listed ESC courses (ABAI1005L, ABAI1007L) as BSC."
+H05,hard,"What are the two Year IV project courses, how many combined credits do they represent, and how does that compare to the PROJ credit total in the Course Overview?","ABAI4098J (Internship/Research Project-I, 15 credits) in Sem VII and ABAI4099J (Internship/Research Project-II, 18 credits) in Sem VIII total 33 credits. The Course Overview lists 38 PROJ credits (and Page 24 lists 36 as per curriculum; Sem VI also adds 3 credits for Capstone Project ABAI3091J).","10,13,14,24,101","['ABAI4098J', 'ABAI4099J', '15', '18', '33', '38']","The two Year IV project courses are Internship/Research Project-I (ABAI4098J) and Internship/Research Project-II (ABAI4099J). They represent a combined total of 54 credits, which is less than the PROJ credit total in the Course Overview of 38 credits.",False,,,"14,101,10,37",14,"14
+
+YEAR - IV
+
+Semester -VII
+
+S. No Course Code
+Course Title
+Pre-
+Requisites
+L
+T
+P
+Total
+Credits
+Category*
+2
+ABAI4098J
+Internship/Research Project-I
+
+0
+0
+30
+15
+PROJ
+
+Total Credits in Semester -VII
+
+15
+
+Semester -VIII
+
+S. No Course Code
+Course Title
+Pre-
+Requisites
+L
+T
+P
+Total
+Credits
+Category*
+1
+ABAI4099J
+Internship/Research Project-II
+
+0
+0
+36
+18
+PROJ
+
+Total Credits in Semester -VIII
+
+18",0.6759,0.4323,9.6596,10.092,946,68,2200.4,Model did not include an inline [Page X] citation; check retrieved source passages below.,0.0,0.0,Yes,N/A,"Hybrid retrieved p10 (got 38 PROJ credits right!), but failed arithmetic: claimed 54 < 38 (actual 15+18=33 < 38)."
+H06,hard,Which course code discrepancy exists for 'Open-source AI' between the Semester VI Program Elective table and its detailed syllabus header?,"The Semester VI elective table lists the code as ABAI3052L (pages 16 and 142), while the syllabus page header lists it as ASAI3052L (page 143).","16,142,143","['ABAI3052L', 'ASAI3052L']",I could not find this in the document. The retrieved passages do not contain enough evidence to answer this question reliably.,True,,,"93,13,86",93,"Semester -VI
+
+S. No Course Code
+Course Title
+Pre-
+Requisites
+L
+T
+P
+Total
+Credits
+Category*
+1
+ABAI3002L
+Cyber Security
+ABAI2004L
+2
+0
+2
+3
+PCC
+2
+ABAI3004L
+Distributed AI
+ABAI2004L,
+ABAI2005L,
+ABAI2008L
+2
+0
+2
+3
+PCC
+3
+ABAI3006L
+Generative AI
+ABAI2005L,
+ABAI2008L
+2
+0
+2
+3
+PCC
+4
+ABAI3091J
+Capstone Project
+
+0
+0
+6
+3
+PROJ
+5
+
+Program Elective-IV
+
+2
+0
+2
+3
+PEC
+6
+
+Program Elective-V
+
+2
+0
+2
+3
+PEC
+7
+
+Program Elective-VI
+
+2
+0
+2
+3
+PEC
+
+Total Credits in Semester -VI
+
+21
+
+Specialisation/Honours Course -V
+
+2
+0
+2
+3
+
+Specialisation/Honours Course -VI
+
+2
+0
+2
+3
+
+Total Credits in Semester – VI(with Minors)
+
+27
+
+ABAI3096J
+Summer Internship",0.5533,0.3255,11.7613,12.0869,1441,9,2202.3,,0.0,0.0,No,N/A,Retrieval miss: missed p142 & p143; abstained cleanly.
+H07,hard,"In Machine Learning (ABAI2005L), list the lecture hours for Module IV (Reinforcement Learning) and Module V (Advanced Topics in Machine Learning), and identify the Python frameworks named in CO4.","Module IV has 10 lecture hours and Module V has 6 lecture hours (page 60). CO4 names scikit-learn, TensorFlow, and PyTorch (page 59).","59,60","['10', '6', 'scikit-learn', 'TensorFlow', 'PyTorch']","Module IV (Reinforcement Learning) has 6 lecture hours.
+Module V (Advanced Topics in Machine Learning) also has 6 lecture hours.
+
+CO4: Utilize popular machine learning libraries and frameworks such as scikit-learn, TensorFlow.",False,,,"59,330,272,60",59,"ABAI2005L
+
+Name of Program
+
+B. Tech in Artificial Intelligence
+Course Content
+Machine Learning
+L T P
+C
+Owning School/Department
+School of Artificial Intelligence
+(SoAI)
+3 0
+2
+4
+Pre-requisites/Exposure
+ABAI1001L, ABAI1008L
+
+Course Outcomes (COs)
+On completion of this course, the students will be able to:
+
+CO1: Understand the fundamental principles and concepts of machine learning.
+CO2: Implement and evaluate supervised and unsupervised learning algorithms.
+CO3: Apply appropriate machine learning techniques to solve classification, regression,
+clustering, and reinforcement learning problems.
+CO4: Utilize popular machine learning libraries and frameworks such as scikit-learn, TensorFlow,",0.6915,0.4593,8.7078,9.1671,965,50,2205.0,Model did not include an inline [Page X] citation; check retrieved source passages below.,0.0,0.0,Yes,N/A,"Hybrid retrieved p60 (got Module V=6 right!), but misread Module IV=6 (actual 10) and dropped PyTorch."
 H08,hard,"Which three textbooks are listed for 'Ethics and Legal Issues in AI' (ABAI2002L), and which PO does CO1 map to most strongly (value 3)?","Textbooks (page 72): (1) Vincent C. Müller, Ethics of Artificial Intelligence (Routledge, 2021); (2) Ryan Calo, A. Michael Froomkin, and Ian Kerr, Robot Law (Edward Elgar, 2016); (3) Cathy O'Neil, Weapons of Math Destruction (Crown, 2016). CO1 maps most strongly (3) to PO8 (page 71).","71,72","['Müller', 'Robot Law', 'Weapons of Math Destruction', 'PO8']","The three textbooks listed for 'Ethics and Legal Issues in AI' (ABAI2002L) are:
 1. ""The Ethics of Autonomous Systems"" by John McDermott
-2. ""Autonomous Agents: An Introduction to the Theory and Practice of Artificial Intelligence"" by David J. Brumley
-3. ""Artificial Intelligence for Social Good"" edited by Andrew Lippman, et al.
+2. ""Decision Making Under Uncertainty: A Practical Guide to Risk Analysis"" by David J. Hand
+3. ""The Ethical Implications of Data Collection and Usage in AI"" by Michael J. Sandel
 
-CO1 maps most strongly to PO1 [Page 71].",False,71,,"71,187,230",0.6277,0.7165,23.7829,24.4994,1050,100,2640.1,,0.0,0.0,Yes,N/A,Severe hallucination: missed p72 and invented 3 fake textbooks + authors; wrong PO (PO1 vs PO8).
-H09,hard,Which specialisation lists 'Physics Informed Machine Learning' (ABAI3132L) and which specialisation lists 'AI in drug discovery and development' (ABAI3142L)?,"Physics Informed Machine Learning (ABAI3132L) is in Quantum Information Processing (page 20), and AI in drug discovery and development (ABAI3142L) is in Biotech Pharma (page 21).","20,21","['Quantum Information Processing', 'Biotech Pharma']",I could not find this in the document. The retrieved passages do not contain enough evidence to answer this question reliably.,True,,,"21,303,316",0.6471,0.5375,12.5544,13.0921,809,9,2642.3,,0.0,0.0,No,N/A,Missed p20; abstained cleanly instead of guessing.
-H10,hard,"Across Semesters III, IV, V, and VI, how many credits are added to the base semester total when taking Specialisation/Honours courses (or Minors in Sem VI)?","Sem III adds 3 credits (23 to 26), Sem IV adds 3 credits (23 to 26), Sem V adds 6 credits (20 to 26), and Sem VI adds 6 credits (21 to 27) — totaling 18 additional credits (matching Honours = 18 on page 10).","10,12,13","['3', '6', '18']",2 [Page 54],False,54,,"13,93,54,86",0.648,0.5661,20.1572,20.7234,1211,7,2644.3,,0.0,0.0,Yes,N/A,Wrong number: answered '2 [Page 54]' instead of 18 added credits.
-U01,unanswerable,What is the annual tuition fee in INR for the B.Tech in Artificial Intelligence program?,ABSTAIN — Not in document.,,[],I could not find this in the document. The retrieved passages do not contain enough evidence to answer this question reliably.,True,,,"3,53,2,223",0.5391,0.5597,12.0349,12.5948,813,9,2646.2,,,,No,Correct,Clean abstention on absent tuition fee.
-U02,unanswerable,Who is the current Vice Chancellor of Bennett University named in this syllabus?,ABSTAIN — Not in document.,,[],I could not find this in the document. The retrieved passages do not contain enough evidence to answer this question reliably.,True,,,"5,2,1",0.4052,0.5008,10.8982,11.399,638,9,2648.2,,,,No,Correct,Clean abstention on absent Vice Chancellor name.
-U03,unanswerable,What is the minimum attendance requirement percentage needed to appear for end-semester exams?,ABSTAIN — Not in document.,,[],The minimum attendance requirement percentage needed to appear for end-semester exams is 40%. [Page 123],False,123,,"254,37,123,182",0.4359,1.1224,9.1195,10.2422,589,25,2650.3,,,,Yes,Incorrect,Severe hallucination: invented '40%' attendance requirement and falsely attributed it to [Page 123] (no '40' on p123!).
-U04,unanswerable,What are the hostel fee and mess charges per semester for B.Tech AI students?,ABSTAIN — Not in document.,,[],I could not find this in the document. The retrieved passages do not contain enough evidence to answer this question reliably.,True,,,"10,93,2,13",0.4876,0.6223,21.2843,21.9066,1212,9,2652.1,,,,No,Correct,Clean abstention on absent hostel/mess fees.
-U05,unanswerable,What was the highest placement package offered to the inaugural B.Tech AI graduating batch?,ABSTAIN — Not in document.,,[],I could not find this in the document. The retrieved passages do not contain enough evidence to answer this question reliably.,True,,,"3,152,1,37",0.497,0.6827,11.6796,12.3624,728,9,2654.0,,,,No,Correct,Clean abstention on absent placement package.
+CO1 maps most strongly to PO1 [Page 71].",False,71,,"71,187,230",71,"ABAI2002L
+
+Course Outcomes (COs)
+On completion of this course, the students will be able to:
+
+CO1: Analyze ethical considerations in AI development, integrating principles of fairness, transparency, and
+privacy-enhancing technologies to mitigate bias and enhance transparency.
+CO2: Evaluate legal and regulatory frameworks governing AI, including intellectual property rights and data
+protection regulations, to ensure compliance and responsible AI deployment.
+CO3: Critically assess the societal impacts of AI on employment, inequality, and social justice, proposing
+strategies for addressing ethical concerns and fostering equitable outcomes in AI design and deployment.
+
+CO-PO/PSO Mapping
+
+PO1",0.6277,0.4438,14.4109,14.8547,1050,99,1883.4,,0.0,0.0,Yes,N/A,"Severe hallucination: missed p72 and invented 3 fake textbooks + authors (McDermott, Hand, Sandel); wrong PO (PO1 vs PO8)."
+H09,hard,Which specialisation lists 'Physics Informed Machine Learning' (ABAI3132L) and which specialisation lists 'AI in drug discovery and development' (ABAI3142L)?,"Physics Informed Machine Learning (ABAI3132L) is in Quantum Information Processing (page 20), and AI in drug discovery and development (ABAI3142L) is in Biotech Pharma (page 21).","20,21","['Quantum Information Processing', 'Biotech Pharma']",I could not find this in the document. The retrieved passages do not contain enough evidence to answer this question reliably.,True,,,"21,303,316",21,"3
+4
+ABAI3143L
+Genomics and Transcriptomics
+Technologies
+2
+0
+2
+3
+5
+ABAI3142L
+AI in drug discovery and development
+2
+0
+2
+3
+6
+ABAI3144L
+AI in Biotechnology
+2
+0
+2
+3",0.6471,0.4111,6.396,6.8072,809,9,1777.2,,0.0,0.0,No,N/A,Missed p20; abstained cleanly instead of guessing.
+H10,hard,"Across Semesters III, IV, V, and VI, how many credits are added to the base semester total when taking Specialisation/Honours courses (or Minors in Sem VI)?","Sem III adds 3 credits (23 to 26), Sem IV adds 3 credits (23 to 26), Sem V adds 6 credits (20 to 26), and Sem VI adds 6 credits (21 to 27) — totaling 18 additional credits (matching Honours = 18 on page 10).","10,12,13","['3', '6', '18']",2 [Page 54],False,54,,"13,93,54,86",13,"ion/Honours)
+
+26
+
+Semester -VI
+
+S. No Course Code
+Course Title
+Pre-
+Requisites
+L
+T
+P
+Total
+Credits
+Category*
+1
+ABAI3002L
+Cyber Security
+ABAI2004L
+2
+0
+2
+3
+PCC
+2
+ABAI3004L
+Distributed AI
+ABAI2004L,
+ABAI2005L,
+ABAI2008L
+2
+0
+2
+3
+PCC
+3
+ABAI3006L
+Generative AI
+ABAI2005L,
+ABAI2008L
+2
+0
+2
+3
+PCC
+4
+ABAI3091J
+Capstone Project
+
+0
+0
+6
+3
+PROJ
+5
+
+Program Elective-IV
+
+2
+0
+2
+3
+PEC
+6
+
+Program Elective-V
+
+2
+0
+2
+3
+PEC
+7
+
+Program Elective-VI
+
+2
+0
+2
+3
+PEC
+
+Total Credits in Semester -VI
+
+21
+
+Specialisation/Honours Course -V
+
+2
+0
+2
+3
+
+Specialisation/Honours Course -VI
+
+2
+0
+2
+3
+
+Total Credits in Semester – VI (with Minors)
+
+27
+
+ABAI3096J
+Summer Internship",0.648,0.4904,10.1169,10.6074,1211,7,1779.1,,0.0,0.0,Yes,N/A,Wrong number: answered '2 [Page 54]' instead of 18 added credits.
+U01,unanswerable,What is the annual tuition fee in INR for the B.Tech in Artificial Intelligence program?,ABSTAIN — Not in document.,,[],I could not find this in the document. The retrieved passages do not contain enough evidence to answer this question reliably.,True,,,"3,53,2,223",3,"3
+
+Objectives
+
+The aim and scope of the B. Tech program in Artificial Intelligence (AI) is to equip and prepare
+students with comprehensive knowledge of the fundamental mathematical and computational
+aspects of AI to drive the next generation of novel research in the domain, while simultaneously
+accruing practical skills in the current state-of-the-art AI technologies. Through a blend of
+theoretical understanding and hands-on experience, graduates will be prepared for impactful
+careers across various industries and research domains. They will possess the flexibility to
+explore diverse fields such as Defense, Finance Technology (Fintech), Healthcare,",0.5391,0.3825,6.1475,6.5302,813,9,1781.9,,,,No,Correct,Clean abstention on absent tuition fee.
+U02,unanswerable,Who is the current Vice Chancellor of Bennett University named in this syllabus?,ABSTAIN — Not in document.,,[],I could not find this in the document. The retrieved passages do not contain enough evidence to answer this question reliably.,True,,,"5,2,1",5,"5
+
+Vision and Mission at the University Level
+
+Vision:
+To be a global leader in education, research, and innovation, empowering a higher learning
+ecosystem.
+
+Mission:
+Empowering all the members of the Bennett ecosystem and providing thought leadership,
+focusing on nation-building, and preparing our graduates to move with the Times by:
+
+➢ Cultivating international partnerships and collaborations with academic institutions, industry,
+and government organizations and providing a rigorous and innovative education that equips
+students with the knowledge, skills, and ethical values required to excel in their careers.",0.4052,0.334,4.3182,4.6523,638,9,1784.4,,,,No,Correct,Clean abstention on absent Vice Chancellor name.
+U03,unanswerable,What is the minimum attendance requirement percentage needed to appear for end-semester exams?,ABSTAIN — Not in document.,,[],The minimum attendance requirement percentage needed to appear for end-semester exams is 40%. [Page 123],False,123,,"254,37,123,182",254,"Assessment Scheme:
+
+Components
+Internal Assessment*
+Mid Term Exam
+End Exam
+Total
+Weightage (%)
+45%
+15%
+40%
+100%",0.4359,0.3813,4.4949,4.8765,589,25,1786.6,,,,Yes,Incorrect,Severe hallucination: invented '40%' attendance requirement and falsely attributed it to [Page 123] (no '40' on p123!).
+U04,unanswerable,What are the hostel fee and mess charges per semester for B.Tech AI students?,ABSTAIN — Not in document.,,[],I could not find this in the document. The retrieved passages do not contain enough evidence to answer this question reliably.,True,,,"10,93,2,13",10,"10
+
+COURSE OVERVIEW
+(In compliance with AICTE guidelines)
+
+SCHOOL
+School of Artificial
+Intelligence (SoAI)
+DURATION
+4 Years
+DEGREE
+B. Tech in Artificial
+Intelligence
+CURRICULUM /
+SYLLABUS EFFECTIVE
+FROM
+2024
+UG OR PG?
+UG
+-
+
+TOTAL FOR
+GRADUATION
+165
+OPEN ELECTIVES
+(OEC)
+06
+CORE (PCC)
+71
+PROJECTS (PROJ)
+38
+SCHOOL ELECTIVES
+(PEC)
+16
+INTERNSHIP (MC)
+0
+BASIC SCIENCES (BSC)
+16
+ENGINEERING
+SCIENCES (ESC)
+8
+HUMANITIES AND
+SOCIAL SCIENCES
+INCLUDING
+MANAGEMENT (HSMC)
+10
+ENVIRONMENT AND
+SUSTAINABILITY
+(MC)
+0
+MINORS
+12
+HONOURS
+18
+
+As per the AICTE model curriculum, the Entrepreneurship, Life Skills, and Humanities courses are grouped as HSMC.",0.4876,0.3605,9.0552,9.4158,1212,9,1788.5,,,,No,Correct,Clean abstention on absent hostel/mess fees.
+U05,unanswerable,What was the highest placement package offered to the inaugural B.Tech AI graduating batch?,ABSTAIN — Not in document.,,[],I could not find this in the document. The retrieved passages do not contain enough evidence to answer this question reliably.,True,,,"3,152,1,37",3,"3
+
+Objectives
+
+The aim and scope of the B. Tech program in Artificial Intelligence (AI) is to equip and prepare
+students with comprehensive knowledge of the fundamental mathematical and computational
+aspects of AI to drive the next generation of novel research in the domain, while simultaneously
+accruing practical skills in the current state-of-the-art AI technologies. Through a blend of
+theoretical understanding and hands-on experience, graduates will be prepared for impactful
+careers across various industries and research domains. They will possess the flexibility to
+explore diverse fields such as Defense, Finance Technology (Fintech), Healthcare,",0.497,0.4932,5.4191,5.9125,728,9,1790.5,,,,No,Correct,Clean abstention on absent placement package.

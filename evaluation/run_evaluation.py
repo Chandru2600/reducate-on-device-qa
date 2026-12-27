@@ -52,13 +52,23 @@ QUESTIONS_PATH = EVAL_DIR / "questions.json"
 
 def get_system_info() -> Dict[str, object]:
     vm = psutil.virtual_memory()
+    pkg_versions = {}
+    for pkg in ("llama-cpp-python", "sentence-transformers", "torch", "faiss-cpu", "pymupdf", "rank-bm25", "streamlit"):
+        try:
+            from importlib.metadata import version as pkg_version
+            pkg_versions[pkg] = pkg_version(pkg)
+        except Exception:
+            pkg_versions[pkg] = "unknown"
+
     return {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "os": f"{platform.system()} {platform.release()} ({platform.platform()})",
         "processor": platform.processor(),
+        "cpu_count_physical": psutil.cpu_count(logical=False),
         "cpu_count_logical": psutil.cpu_count(logical=True),
         "ram_total_gb": round(vm.total / (1024 ** 3), 2),
         "python_version": platform.python_version(),
+        "package_versions": pkg_versions,
         "llm_model": LLM_MODEL_NAME,
         "llm_params": LLM_PARAMS,
         "llm_license": LLM_LICENSE,
@@ -72,7 +82,7 @@ def get_system_info() -> Dict[str, object]:
             "n_gpu_layers": 0,
             "warmed_up": True,
         },
-        "memory_method": "Process RSS measured via psutil.Process(os.getpid()).memory_info().rss (MB) before model load, after warmup, after each query, and peak RSS across run.",
+        "memory_method": "Process RSS measured via psutil.Process(os.getpid()).memory_info().rss (MB) before model load, after model load, after retriever load, after warmup, after each query, and peak RSS across run.",
     }
 
 
@@ -133,6 +143,20 @@ def run_config(
         cur_rss = rss_mb()
         peak_rss = max(peak_rss, cur_rss)
 
+        top_passage = resp.passages[0] if resp.passages else None
+        all_passages = [
+            {
+                "rank": rc.rank,
+                "page_number": rc.chunk.page_number,
+                "chunk_id": rc.chunk.chunk_id,
+                "dense_score": round(rc.dense_score, 4),
+                "bm25_score": round(rc.bm25_score, 4),
+                "score": round(rc.score, 4),
+                "text": rc.chunk.text,
+            }
+            for rc in resp.passages
+        ]
+
         rows.append(
             {
                 "id": q["id"],
@@ -146,6 +170,9 @@ def run_config(
                 "cited_pages": ",".join(map(str, resp.cited_pages)),
                 "invalid_citations": ",".join(map(str, resp.invalid_citations)),
                 "retrieved_pages": ",".join(map(str, resp.retrieved_pages)),
+                "top_supporting_page": top_passage.chunk.page_number if top_passage else None,
+                "top_supporting_passage": top_passage.chunk.text if top_passage else "",
+                "supporting_passages": all_passages,
                 "top_dense_score": round(resp.top_dense_score, 4),
                 "retrieval_time_s": round(resp.retrieval_time_s, 4),
                 "generation_time_s": round(resp.generation_time_s, 4),
