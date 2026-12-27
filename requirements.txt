@@ -1,0 +1,18 @@
+# Core local document processing & search
+pymupdf>=1.24.0
+faiss-cpu>=1.8.0
+sentence-transformers>=3.0.0
+rank-bm25>=0.2.2
+numpy>=1.26.0
+
+# Local LLM runtime (CPU-only prebuilt wheels available via abetlen index)
+llama-cpp-python>=0.2.90
+
+# Local UI, measurements & exports
+streamlit>=1.38.0
+psutil>=6.0.0
+pandas>=2.2.0
+openpyxl>=3.1.0
+
+# Verification tests
+pytest>=8.0.0

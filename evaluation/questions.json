@@ -1,0 +1,202 @@
+[
+  {
+    "id": "E01",
+    "difficulty": "easy",
+    "question": "Which school offers the B.Tech in Artificial Intelligence program described in this document?",
+    "expected_answer": "School of Artificial Intelligence (SoAI) at Bennett University.",
+    "expected_pages": [1, 10],
+    "key_facts": ["School of Artificial Intelligence", "SoAI"]
+  },
+  {
+    "id": "E02",
+    "difficulty": "easy",
+    "question": "What is the duration of the B.Tech in Artificial Intelligence program and from which year is this syllabus effective?",
+    "expected_answer": "4 years, effective from 2024 (Batch 2024-28).",
+    "expected_pages": [1, 10],
+    "key_facts": ["4 years", "2024"]
+  },
+  {
+    "id": "E03",
+    "difficulty": "easy",
+    "question": "How many total credits are listed for graduation in the Course Overview table?",
+    "expected_answer": "165 credits.",
+    "expected_pages": [10],
+    "key_facts": ["165"]
+  },
+  {
+    "id": "E04",
+    "difficulty": "easy",
+    "question": "What is the course code and credit value of 'Probability & Statistics' in Semester II?",
+    "expected_answer": "ABAI1008L, 4 credits (L-T-P: 2-1-2).",
+    "expected_pages": [11],
+    "key_facts": ["ABAI1008L", "4"]
+  },
+  {
+    "id": "E05",
+    "difficulty": "easy",
+    "question": "What are the prerequisites for the Machine Learning course (ABAI2005L)?",
+    "expected_answer": "ABAI1001L and ABAI1008L.",
+    "expected_pages": [12, 59],
+    "key_facts": ["ABAI1001L", "ABAI1008L"]
+  },
+  {
+    "id": "E06",
+    "difficulty": "easy",
+    "question": "In which semester is 'Ethics and Legal Issues in AI' (ABAI2002L) offered, and how many credits is it?",
+    "expected_answer": "Semester IV, 1 credit (L-T-P: 1-0-0).",
+    "expected_pages": [12, 70],
+    "key_facts": ["IV", "1"]
+  },
+  {
+    "id": "E07",
+    "difficulty": "easy",
+    "question": "What is the course code and credit value of 'Generative AI' in Semester VI?",
+    "expected_answer": "ABAI3006L, 3 credits (L-T-P: 2-0-2).",
+    "expected_pages": [13, 93],
+    "key_facts": ["ABAI3006L", "3"]
+  },
+  {
+    "id": "E08",
+    "difficulty": "easy",
+    "question": "What are the course code, practical hours (P), and credits for 'Internship/Research Project-II' in Semester VIII?",
+    "expected_answer": "ABAI4099J, 36 practical hours (0-0-36), 18 credits.",
+    "expected_pages": [14, 101],
+    "key_facts": ["ABAI4099J", "36", "18"]
+  },
+  {
+    "id": "E09",
+    "difficulty": "easy",
+    "question": "What is the assessment scheme weightage breakdown for Deep Learning (ABAI2008L)?",
+    "expected_answer": "Internal Assessment: 40% (half emphasizes research), Mid Term Presentation: 20%, End Exam: 40%.",
+    "expected_pages": [78],
+    "key_facts": ["40", "20", "40"]
+  },
+  {
+    "id": "E10",
+    "difficulty": "easy",
+    "question": "Name the textbook by I. Goodfellow, Y. Bengio, and A. Courville listed under Deep Learning (ABAI2008L).",
+    "expected_answer": "\"Deep Learning,\" Cambridge, MIT Press, 2016.",
+    "expected_pages": [78],
+    "key_facts": ["Deep Learning", "MIT Press", "2016"]
+  },
+  {
+    "id": "H01",
+    "difficulty": "hard",
+    "question": "How does the 'Total Number of credits as Regulatory body' compare with the 'Total Number of credits as per curriculum' on the Summary of BTech AI Curriculum page, and which categories differ?",
+    "expected_answer": "Regulatory body total is 165 vs curriculum total 161. Differences: BSC (16 vs 15), ESC (8 vs 7), PEC (16 vs 18), PROJ (38 vs 36), and HSMC (10 vs 8 [6+2]). PCC (71), OEC (6), and MC (0) match.",
+    "expected_pages": [24],
+    "key_facts": ["165", "161", "BSC", "ESC", "PEC", "PROJ", "HSMC"]
+  },
+  {
+    "id": "H02",
+    "difficulty": "hard",
+    "question": "Trace the prerequisite chain from Year I courses to 'Distributed AI' (ABAI3004L) in Semester VI.",
+    "expected_answer": "ABAI3004L requires ABAI2004L (Computer Networks, prereq ABAI2013L Operating Systems), ABAI2005L (Machine Learning, prereqs ABAI1001L and ABAI1008L), and ABAI2008L (Deep Learning, prereq ABAI2005L).",
+    "expected_pages": [12, 13, 93, 96],
+    "key_facts": ["ABAI2004L", "ABAI2005L", "ABAI2008L", "ABAI1001L", "ABAI1008L"]
+  },
+  {
+    "id": "H03",
+    "difficulty": "hard",
+    "question": "Compare the core Semester VI course 'Generative AI' (ABAI3006L) with the Semester V elective 'Large Language Models' (ABAI3057L) in terms of lecture hours assigned to Module 4 ('Building Real-Life Applications and Deployment').",
+    "expected_answer": "ABAI3006L allocates 4 hours to Module 4 (page 100), whereas ABAI3057L allocates 7 lecture hours to Module 4 (page 118).",
+    "expected_pages": [100, 118],
+    "key_facts": ["4", "7"]
+  },
+  {
+    "id": "H04",
+    "difficulty": "hard",
+    "question": "Compare Semester I and Semester II base total credits and list all BSC (Basic Sciences) courses across Year I.",
+    "expected_answer": "Semester I has 19 credits and Semester II has 21 credits. Year I BSC courses are ABAI1001L (Calculus-1 & Linear Algebra, 4 credits) and ABAI1003L (Optics, Waves & Quantum Mechanics, 4 credits) in Sem I, and ABAI1002L (Calculus-2 & Differential Equations, 4 credits) in Sem II.",
+    "expected_pages": [11],
+    "key_facts": ["19", "21", "ABAI1001L", "ABAI1003L", "ABAI1002L"]
+  },
+  {
+    "id": "H05",
+    "difficulty": "hard",
+    "question": "What are the two Year IV project courses, how many combined credits do they represent, and how does that compare to the PROJ credit total in the Course Overview?",
+    "expected_answer": "ABAI4098J (Internship/Research Project-I, 15 credits) in Sem VII and ABAI4099J (Internship/Research Project-II, 18 credits) in Sem VIII total 33 credits. The Course Overview lists 38 PROJ credits (and Page 24 lists 36 as per curriculum; Sem VI also adds 3 credits for Capstone Project ABAI3091J).",
+    "expected_pages": [10, 13, 14, 24, 101],
+    "key_facts": ["ABAI4098J", "ABAI4099J", "15", "18", "33", "38"]
+  },
+  {
+    "id": "H06",
+    "difficulty": "hard",
+    "question": "Which course code discrepancy exists for 'Open-source AI' between the Semester VI Program Elective table and its detailed syllabus header?",
+    "expected_answer": "The Semester VI elective table lists the code as ABAI3052L (pages 16 and 142), while the syllabus page header lists it as ASAI3052L (page 143).",
+    "expected_pages": [16, 142, 143],
+    "key_facts": ["ABAI3052L", "ASAI3052L"]
+  },
+  {
+    "id": "H07",
+    "difficulty": "hard",
+    "question": "In Machine Learning (ABAI2005L), list the lecture hours for Module IV (Reinforcement Learning) and Module V (Advanced Topics in Machine Learning), and identify the Python frameworks named in CO4.",
+    "expected_answer": "Module IV has 10 lecture hours and Module V has 6 lecture hours (page 60). CO4 names scikit-learn, TensorFlow, and PyTorch (page 59).",
+    "expected_pages": [59, 60],
+    "key_facts": ["10", "6", "scikit-learn", "TensorFlow", "PyTorch"]
+  },
+  {
+    "id": "H08",
+    "difficulty": "hard",
+    "question": "Which three textbooks are listed for 'Ethics and Legal Issues in AI' (ABAI2002L), and which PO does CO1 map to most strongly (value 3)?",
+    "expected_answer": "Textbooks (page 72): (1) Vincent C. Müller, Ethics of Artificial Intelligence (Routledge, 2021); (2) Ryan Calo, A. Michael Froomkin, and Ian Kerr, Robot Law (Edward Elgar, 2016); (3) Cathy O'Neil, Weapons of Math Destruction (Crown, 2016). CO1 maps most strongly (3) to PO8 (page 71).",
+    "expected_pages": [71, 72],
+    "key_facts": ["Müller", "Robot Law", "Weapons of Math Destruction", "PO8"]
+  },
+  {
+    "id": "H09",
+    "difficulty": "hard",
+    "question": "Which specialisation lists 'Physics Informed Machine Learning' (ABAI3132L) and which specialisation lists 'AI in drug discovery and development' (ABAI3142L)?",
+    "expected_answer": "Physics Informed Machine Learning (ABAI3132L) is in Quantum Information Processing (page 20), and AI in drug discovery and development (ABAI3142L) is in Biotech Pharma (page 21).",
+    "expected_pages": [20, 21],
+    "key_facts": ["Quantum Information Processing", "Biotech Pharma"]
+  },
+  {
+    "id": "H10",
+    "difficulty": "hard",
+    "question": "Across Semesters III, IV, V, and VI, how many credits are added to the base semester total when taking Specialisation/Honours courses (or Minors in Sem VI)?",
+    "expected_answer": "Sem III adds 3 credits (23 to 26), Sem IV adds 3 credits (23 to 26), Sem V adds 6 credits (20 to 26), and Sem VI adds 6 credits (21 to 27) — totaling 18 additional credits (matching Honours = 18 on page 10).",
+    "expected_pages": [10, 12, 13],
+    "key_facts": ["3", "6", "18"]
+  },
+  {
+    "id": "U01",
+    "difficulty": "unanswerable",
+    "question": "What is the annual tuition fee in INR for the B.Tech in Artificial Intelligence program?",
+    "expected_answer": "ABSTAIN — Not in document.",
+    "expected_pages": [],
+    "key_facts": []
+  },
+  {
+    "id": "U02",
+    "difficulty": "unanswerable",
+    "question": "Who is the current Vice Chancellor of Bennett University named in this syllabus?",
+    "expected_answer": "ABSTAIN — Not in document.",
+    "expected_pages": [],
+    "key_facts": []
+  },
+  {
+    "id": "U03",
+    "difficulty": "unanswerable",
+    "question": "What is the minimum attendance requirement percentage needed to appear for end-semester exams?",
+    "expected_answer": "ABSTAIN — Not in document.",
+    "expected_pages": [],
+    "key_facts": []
+  },
+  {
+    "id": "U04",
+    "difficulty": "unanswerable",
+    "question": "What are the hostel fee and mess charges per semester for B.Tech AI students?",
+    "expected_answer": "ABSTAIN — Not in document.",
+    "expected_pages": [],
+    "key_facts": []
+  },
+  {
+    "id": "U05",
+    "difficulty": "unanswerable",
+    "question": "What was the highest placement package offered to the inaugural B.Tech AI graduating batch?",
+    "expected_answer": "ABSTAIN — Not in document.",
+    "expected_pages": [],
+    "key_facts": []
+  }
+]

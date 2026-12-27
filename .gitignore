@@ -1,0 +1,23 @@
+# Virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local model weights, generated vector indexes & caches
+models/*.gguf
+data/index/
+.pytest_cache/
+
+# Third-party curriculum PDF (no explicit open redistribution license stated;
+# download from official URL in data/document_metadata.json / README.md)
+data/*.pdf
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Streamlit secrets / logs
+.streamlit/secrets.toml
+*.log
