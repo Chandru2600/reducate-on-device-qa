@@ -18,7 +18,7 @@ In the Streamlit web app (`app/streamlit_app.py`):
    - Validated **Cited Page(s)**, **Retrieved Page(s)**, **Top Cosine Similarity**, and **Response Time**
    - **Expandable Supporting Source Passages** showing the exact chunk text and PDF page number
 
-*(Applicant: add 1–2 screenshots or your 3-minute demo video link here before final submission.)*
+*(The required demo and introduction videos are recorded separately by the applicant and submitted in the Google Drive folder.)*
 
 ---
 
@@ -48,7 +48,7 @@ In the Streamlit web app (`app/streamlit_app.py`):
 
 ## Hardware & Software Requirements
 
-- **Tested environment:** Ubuntu 24.04.5 LTS (Linux x86_64), 4 CPU cores (Intel Xeon @ 2.30GHz), 15 GiB RAM, Python **3.12.16**, no GPU.
+- **Evaluation environment:** Windows 11, Intel Core i5-12450H (8 physical / 12 logical cores), 15.68 GB RAM, Python **3.12.10**, CPU-only, `llama-cpp-python 0.3.19`. The app and five pipeline checks were also verified locally on this Windows PC.
 - **Minimum practical laptop specs:** Python 3.10+, 8 GB RAM recommended (~2.8 GB peak RSS observed during eval), ~3 GB free disk (model + venv + PDF + cached embeddings).
 
 ---
@@ -104,7 +104,7 @@ python evaluation/grade_and_report.py
 python university_research/build_sheet.py
 ```
 
-*(Note: Running all 50 CPU queries takes ~13–15 minutes total on 4 Xeon vCPUs because Qwen2.5-1.5B runs at ~15–18 s/query on CPU.)*
+*(Note: Runtime depends on hardware. The committed evaluation report records the Windows laptop measurements.)*
 
 ---
 
@@ -114,14 +114,14 @@ We tested **25 hand-written questions** (10 easy, 10 hard cross-page, 5 unanswer
 
 | Metric | Baseline (`dense`) | Improved (`hybrid` RRF) | Delta |
 |---|---:|---:|---:|
-| Answer correctness — Easy (`/10`) | 4 / 10 (40.0%) | **6 / 10 (60.0%)** | +2 (+20.0 pp) |
+| Answer correctness — Easy (`/10`) | 4 / 10 (40.0%) | **5 / 10 (50.0%)** | +1 (+10.0 pp) |
 | Answer correctness — Hard (`/10`) | 0 / 10 (0.0%) | 0 / 10 (0.0%) | 0 |
-| **Answer correctness — Total (`/20`)** | **4 / 20 (20.0%)** | **6 / 20 (30.0%)** | **+2 (+10.0 pp)** |
+| **Answer correctness — Total (`/20`)** | **4 / 20 (20.0%)** | **5 / 20 (25.0%)** | **+1 (+5.0 pp)** |
 | Expected-page hit rate (`/20`) | 15 / 20 (75.0%) | **17 / 20 (85.0%)** | +2 (+10.0 pp) |
 | Citation correctness (`/20`) | 5 / 20 (25.0%) | 5 / 20 (25.0%) | 0 |
 | Hallucinations / unsupported claims (`/25`) | 7 / 25 (28.0%) | 7 / 25 (28.0%) | 0 |
 | **Unanswerable abstention (`/5`)** | **5 / 5 (100.0%)** | **4 / 5 (80.0%)** | **−1 (−20.0 pp)** |
-| Avg total response time (s) | **15.44 s** | 17.92 s | +2.47 s |
+| Avg total response time (s) | **8.053 s** | 8.713 s | +0.660 s |
 | Peak process RSS (MB)\* | 2,789.9 MB | 2,654.0 MB | −135.9 MB\* |
 
 *\*Baseline built & saved the FAISS index in-process; Hybrid loaded it from disk.*
